@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artificii – ECRANUL (comandat de pe telefoane)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; overflow: hidden; background: #02030c; color: #fff; font-family: 'Segoe UI', Tahoma, system-ui, sans-serif; }
+  canvas { display: block; }
+  #start { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center;
+           text-align: center; padding: 20px; background: radial-gradient(circle, #0c1f3d, #02040a); }
+  #start h1 { margin: 0; font-size: clamp(26px, 5vw, 46px); text-shadow: 0 0 20px #00d4ff; }
+  #start p { margin: 0; color: #a8d8ff; max-width: 40em; line-height: 1.5; }
+  button { font: inherit; cursor: pointer; }
+  .mare { font-size: 22px; font-weight: bold; padding: 15px 40px; border: none; border-radius: 40px; color: #fff;
+          background: linear-gradient(135deg, #ff3366, #ff9900); box-shadow: 0 0 25px rgba(255,80,80,.6); }
+  #panou { position: fixed; top: 12px; left: 12px; z-index: 5; background: rgba(5,12,28,.78); border: 1px solid rgba(255,255,255,.25);
+           border-radius: 14px; padding: 10px 16px; display: none; }
+  #panou .cod { font-size: clamp(30px, 5vw, 54px); font-weight: bold; color: #ffd700; letter-spacing: 6px; line-height: 1.1; }
+  #panou small { color: #a8d8ff; display: block; }
+  #stare { font-size: 13px; margin-top: 4px; }
+  #bara { position: fixed; top: 12px; right: 12px; z-index: 5; display: none; gap: 8px; }
+  #bara button { background: rgba(5,12,28,.78); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 20px; padding: 8px 14px; font-size: 13px; }
+  #bara button[aria-pressed="true"] { background: linear-gradient(135deg, #e63946, #ff8c00); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="start">
+  <h1>🎆 Artificii comandate de pe telefon</h1>
+  <p>Aceasta este pagina care se pune pe <b>proiector / ecranul mare</b>.<br>
+     Elevii deschid pe telefon pagina <b>telecomanda.html</b> și scriu codul camerei afișat aici.</p>
+  <button class="mare" id="btnStart">▶ PORNEȘTE (cu sunet)</button>
+</div>
+
+<div id="panou">
+  <small>Codul camerei</small>
+  <div class="cod" id="cod">----</div>
+  <small id="adresa"></small>
+  <div id="stare">se conectează…</div>
+</div>
+<div id="bara">
+  <button id="btnDemo" aria-pressed="true">Demo când e liniște</button>
+  <button id="btnNume" aria-pressed="true">Arată numele</button>
+  <button id="btnCodNou">Cod nou</button>
+</div>
+
+<script src="https://unpkg.com/mqtt@5.15.0/dist/mqtt.min.js"></script>
+<script>
+/* =====================================================================
+   ZONA DE PERSONALIZARE
+   ===================================================================== */
+const CONFIG = {
+  // serverele de mesaje (brokere MQTT publice, gratuite). Se încearcă pe rând.
+  // Se poate folosi și un broker propriu:  artificii_ecran.html?broker=ws://192.168.1.10:9001
+  brokere: ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"],
+  subiect: "artificii-clasa",          // prefixul subiectului MQTT; codul camerei se adaugă după el
+  adresaTelecomanda: "sergiupodoreanu.github.io/lectii-media/iarna/telecomanda.html",               // opțional: adresa paginii telecomanda.html, afișată pe ecran
+  mesajInitial: "LA MULȚI ANI!",
+  maximPeSecunda: 15                   // câte artificii pe secundă are voie un singur telefon
+};
+
+const el = id => document.getElementById(id);
+const canvas = el("c"), ctx = canvas.getContext("2d");
+let W, H, U;
+function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; U = Math.min(W / 1000, H / 720); }
+addEventListener("resize", resize); resize();
+
+/* ------------------------------ sunetul ------------------------------ */
+let ac = null, master = null, zgBuf = null;
+function initAudio() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  master = ac.createGain(); master.gain.value = 0.8; master.connect(ac.destination);
+  zgBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+  const d = zgBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+function ton(tip, f0, f1, dur, vol, del = 0) {
+  if (!ac) return; const t = ac.currentTime + del, o = ac.createOscillator(), g = ac.createGain();
+  o.type = tip; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(master); o.start(t); o.stop(t + dur + 0.05);
+}
+function zgomot(dur, tip, fr, vol, del = 0) {
+  if (!ac) return; const t = ac.currentTime + del, s = ac.createBufferSource(); s.buffer = zgBuf;
+  const f = ac.createBiquadFilter(); f.type = tip; f.frequency.value = fr;
+  const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f).connect(g).connect(master); s.start(t, Math.random()); s.stop(t + dur + 0.02);
+}
+let sunetePeCadru = 0;                                   // la o salvă mare nu pornim sute de sunete deodată
+
+/* ------------------------------ decorul ------------------------------ */
+const stele = Array.from({ length: 240 }, () => ({ x: Math.random(), y: Math.random() * 0.75, r: Math.random() * 1.3 + 0.3, f: Math.random() * 6.3 }));
+const cladiri = Array.from({ length: 26 }, (_, i) => ({ x: i / 26, l: 1 / 26 + 0.004, h: 0.05 + Math.random() * 0.13, f: Array.from({ length: 24 }, () => Math.random() < 0.45) }));
+const fulgi = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), a: Math.random(), f: Math.random() * 6.3 }));
+
+/* ------------------------------ artificiile ------------------------------ */
+const CULORI = { rosu: 0, portocaliu: 28, auriu: 45, galben: 58, verde: 130, turcoaz: 175, albastru: 215, mov: 275, roz: 320 };
+const TIPURI = ["sfera", "inel", "dubla", "salcie", "sclipitor", "inima"];
+let rachete = [], scantei = [], etichete = [], lumina = 0, culLumina = 0, xLumina = 0, flash = 0;
+let mesaj = { text: CONFIG.mesajInitial, t: 0 }, arataNume = true;
+
+function lanseaza(cmd, nume) {
+  if (rachete.length > 80) return;
+  let nuanta = typeof cmd.culoare === "number" ? cmd.culoare : CULORI[String(cmd.culoare || "").toLowerCase()];
+  const alb = String(cmd.culoare).toLowerCase() === "alb";
+  if (nuanta === undefined) nuanta = Math.random() * 360;
+  let tip = TIPURI.indexOf(String(cmd.tip || "").toLowerCase()); if (tip < 0) tip = Math.floor(Math.random() * TIPURI.length);
+  const x = Math.max(3, Math.min(97, Number(cmd.x) || 50)) / 100 * W;
+  const y = (1 - Math.max(15, Math.min(95, Number(cmd.y) || 60)) / 100) * H * 0.78;    // y = 0 jos ... 100 sus
+  rachete.push({ x: x + (Math.random() - 0.5) * 100 * U, y: H * 0.84, tx: x, ty: y, nuanta, alb, tip, nume });
+  if (sunetePeCadru++ < 3) { ton("sine", 420, 1250, 0.35, 0.10); zgomot(0.35, "bandpass", 3000, 0.04); }
+}
+function scanteie(x, y, vx, vy, viata, cul, r, g, palpaie) {
+  if (scantei.length < 4500) scantei.push({ x, y, px: x, py: y, vx, vy, viata, d: viata, cul, r, g, palpaie });
+}
+function explodeaza(r) {
+  const c1 = r.alb ? "#ffffff" : `hsl(${r.nuanta},100%,62%)`, c2 = `hsl(${(r.nuanta + 150) % 360},100%,66%)`, n = 140;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.08;
+    let v = (140 + Math.random() * 300) * U, cul = c1, viata = 1.3 + Math.random() * 0.9, g = 90 * U, p = false, vx, vy;
+    if (r.tip === 1) v = 380 * U * (0.95 + Math.random() * 0.1);                           // inel
+    if (r.tip === 2 && i % 2) { v *= 0.5; cul = c2; }                                      // dublă
+    if (r.tip === 3) { viata = 2.4 + Math.random(); g = 190 * U; p = true; }               // salcie
+    if (r.tip === 4) { p = true; if (i % 3 === 0) cul = "#ffffff"; }                       // sclipitor
+    vx = Math.cos(a) * v; vy = Math.sin(a) * v;
+    if (r.tip === 1) vy *= 0.45;
+    if (r.tip === 5) {                                                                     // inimă (curbă parametrică)
+      const t = (i / n) * Math.PI * 2, k = 20 * U * (0.9 + Math.random() * 0.2);
+      vx = 16 * Math.pow(Math.sin(t), 3) * k; vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * k; g = 40 * U; viata = 1.8;
+    }
+    scanteie(r.tx, r.ty, vx, vy, viata, cul, 3.2 * U, g, p);
+  }
+  lumina = 1; culLumina = r.nuanta; xLumina = r.tx; flash = 0.1;
+  if (arataNume && r.nume) etichete.push({ text: r.nume, x: r.tx, y: r.ty, t: 0 });
+  if (sunetePeCadru++ < 3) { ton("sine", 115, 28, 0.45, 0.6); zgomot(0.7, "lowpass", 1800, 0.45); for (let i = 0; i < 6; i++) zgomot(0.04, "highpass", 5000, 0.09, 0.25 + Math.random() * 0.9); }
+}
+
+/* =====================================================================
+   COMENZILE PRIMITE DE LA TELEFOANE
+   Un mesaj arată așa (text JSON):
+     {"nume":"Ana","cmd":"foc","x":50,"y":70,"culoare":"rosu","tip":"inima"}
+     {"nume":"Ana","cmd":"salva","n":7}
+     {"nume":"Ana","cmd":"text","mesaj":"La mulți ani!"}
+   ===================================================================== */
+const expeditori = {};                                   // nume -> { jetoane, ultim, total }
+let ultimaComanda = 0;
+function primeste(textJson) {
+  let m; try { m = JSON.parse(textJson); } catch (e) { return; }
+  if (!m || typeof m !== "object") return;
+  const nume = String(m.nume || "anonim").slice(0, 14);
+  const acum = performance.now() / 1000;
+  const e = expeditori[nume] || (expeditori[nume] = { jetoane: CONFIG.maximPeSecunda, ultim: acum, total: 0 });
+  e.jetoane = Math.min(CONFIG.maximPeSecunda, e.jetoane + (acum - e.ultim) * CONFIG.maximPeSecunda); e.ultim = acum;
+  ultimaComanda = acum;
+  if (m.cmd === "foc") { if (e.jetoane < 1) return; e.jetoane--; e.total++; lanseaza(m, nume); }
+  else if (m.cmd === "salva") {
+    const n = Math.max(1, Math.min(12, Number(m.n) || 7));
+    if (e.jetoane < n) return; e.jetoane -= n; e.total += n;
+    for (let i = 0; i < n; i++) setTimeout(() => lanseaza({ x: 8 + 84 * (i + 0.5) / n, y: 60 + Math.random() * 30, culoare: m.culoare, tip: m.tip }, i === 0 ? nume : ""), i * 130);
+  }
+  else if (m.cmd === "text") { mesaj = { text: String(m.mesaj || "").slice(0, 40), t: 0 }; }
+  actualizeazaStare();
+}
+
+/* ------------------------------ conexiunea ------------------------------ */
+let cod = "", client = null, canal = null, conectat = false, brokerIdx = 0;
+const parametri = new URLSearchParams(location.search);
+const listaBrokere = parametri.get("broker") ? [parametri.get("broker")] : CONFIG.brokere;
+function codNou() {
+  cod = String(1000 + Math.floor(Math.random() * 9000));
+  try { localStorage.setItem("artificii_cod", cod); } catch (e) {}
+  aplicaCod();
+}
+function aplicaCod() {
+  el("cod").textContent = cod;
+  if (canal) canal.close();
+  try { canal = new BroadcastChannel("artificii-" + cod); canal.onmessage = e => primeste(e.data); } catch (e) {}   // merge și fără internet, între două file ale aceluiași browser
+  conecteaza();
+}
+function conecteaza() {
+  if (client) { try { client.end(true); } catch (e) {} client = null; }
+  conectat = false; actualizeazaStare();
+  if (typeof mqtt === "undefined") return;               // biblioteca nu s-a încărcat (fără internet)
+  const adresa = listaBrokere[brokerIdx % listaBrokere.length];
+  const c = client = mqtt.connect(adresa, { clientId: "ecran_" + Math.random().toString(16).slice(2, 10), reconnectPeriod: 0, connectTimeout: 8000, clean: true });
+  c.on("connect", () => { if (c !== client) return; conectat = true; c.subscribe(CONFIG.subiect + "/" + cod); actualizeazaStare(); });
+  c.on("message", (subiect, date) => { if (c === client) primeste(date.toString()); });
+  const cazut = () => { if (c !== client) return; conectat = false; actualizeazaStare(); client = null; try { c.end(true); } catch (e) {} brokerIdx++; setTimeout(() => { if (!client) conecteaza(); }, 3000); };
+  c.on("close", cazut); c.on("error", cazut);
+}
+function actualizeazaStare() {
+  const n = Object.keys(expeditori).length;
+  el("stare").innerHTML = (conectat ? "🟢 conectat" : "🟡 fără server de mesaje (merge doar pe acest calculator)") + (n ? " · telefoane: <b>" + n + "</b>" : "");
+}
+
+/* ------------------------------ butoanele ------------------------------ */
+let demo = true;
+const comuta = b => { const v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v); return v; };
+el("btnDemo").onclick = e => { demo = comuta(e.currentTarget); };
+el("btnNume").onclick = e => { arataNume = comuta(e.currentTarget); };
+el("btnCodNou").onclick = () => { for (const k in expeditori) delete expeditori[k]; codNou(); };
+el("btnStart").onclick = () => {
+  try { initAudio(); } catch (e) {}
+  el("start").style.display = "none"; el("panou").style.display = "block"; el("bara").style.display = "flex";
+  el("adresa").textContent = CONFIG.adresaTelecomanda ? "Telecomanda: " + CONFIG.adresaTelecomanda : "";
+  try { cod = localStorage.getItem("artificii_cod") || ""; } catch (e) {}
+  if (parametri.get("cod")) cod = parametri.get("cod");
+  if (/^\d{4}$/.test(cod)) aplicaCod(); else codNou();
+  pornit = true;
+};
+canvas.addEventListener("pointerdown", e => { if (pornit) lanseaza({ x: e.clientX / W * 100, y: (1 - e.clientY / (H * 0.78)) * 100 }, ""); });
+
+/* ------------------------------ desenarea ------------------------------ */
+let pornit = false, ultim = 0, urmDemo = 2;
+function cadru(acum) {
+  const dt = Math.min(0.05, (acum - ultim) / 1000 || 0.016), timp = acum / 1000; ultim = acum; sunetePeCadru = 0;
+  const ySol = H * 0.82;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#02030c"); g.addColorStop(1, "#0a1230");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#fff";
+  for (const s of stele) { ctx.globalAlpha = 0.45 + 0.55 * Math.sin(timp * 2 + s.f); ctx.fillRect(s.x * W, s.y * H, s.r * 1.4, s.r * 1.4); }
+  ctx.globalAlpha = 1;
+  lumina = Math.max(0, lumina - dt * 1.2);
+  if (lumina > 0) { const gl = ctx.createRadialGradient(xLumina, H * 0.3, 0, xLumina, H * 0.3, H * 0.9);
+    gl.addColorStop(0, `hsla(${culLumina},100%,60%,${0.28 * lumina})`); gl.addColorStop(1, "hsla(0,0%,0%,0)"); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H); }
+  for (const c of cladiri) {
+    const cx = c.x * W, cl = c.l * W, ch = c.h * H;
+    ctx.fillStyle = "#060914"; ctx.fillRect(cx, ySol - ch, cl, ch + 2);
+    ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillRect(cx, ySol - ch - 3 * U, cl, 4 * U);
+    ctx.fillStyle = "rgba(255,214,120,.8)";
+    c.f.forEach((a, k) => { if (a) { const fx = cx + (k % 4 + 0.5) * cl / 4.5, fy = ySol - ch + (Math.floor(k / 4) + 0.6) * 16 * U; if (fy < ySol - 8 * U) ctx.fillRect(fx, fy, 4 * U, 6 * U); } });
+  }
+  const gs = ctx.createLinearGradient(0, ySol, 0, H);
+  gs.addColorStop(0, lumina > 0 ? `hsl(${culLumina},${50 * lumina}%,${78 + 10 * lumina}%)` : "#c9dcf2"); gs.addColorStop(1, "#6f8fb8");
+  ctx.fillStyle = gs; ctx.fillRect(0, ySol, W, H - ySol);
+
+  for (let i = rachete.length - 1; i >= 0; i--) {
+    const r = rachete[i], dx = r.tx - r.x, dy = r.ty - r.y, d = Math.hypot(dx, dy), pas = 850 * U * dt;
+    if (d <= pas) { explodeaza(r); rachete.splice(i, 1); continue; }
+    r.x += dx / d * pas; r.y += dy / d * pas;
+    scanteie(r.x, r.y, (Math.random() - 0.5) * 40 * U, 60 * U, 0.45, "#ffd9a0", 2 * U, 60 * U, true);
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(r.x, r.y, 3 * U, 0, 6.3); ctx.fill();
+  }
+  ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+  for (let i = scantei.length - 1; i >= 0; i--) {
+    const p = scantei[i]; p.viata -= dt;
+    if (p.viata <= 0) { scantei.splice(i, 1); continue; }
+    p.px = p.x; p.py = p.y; p.vy += p.g * dt;
+    const fr = Math.pow(0.25, dt); p.vx *= fr; p.vy *= fr; p.x += p.vx * dt; p.y += p.vy * dt;
+    const k = p.viata / p.d;
+    ctx.globalAlpha = p.palpaie ? k * (0.5 + Math.random() * 0.5) : k;
+    ctx.strokeStyle = p.cul; ctx.beginPath(); ctx.moveTo(p.px - p.vx * 0.03, p.py - p.vy * 0.03); ctx.lineTo(p.x, p.y);
+    ctx.lineWidth = p.r * (0.8 + k * 1.2); ctx.stroke();
+    ctx.globalAlpha *= 0.3; ctx.lineWidth = p.r * 4; ctx.stroke();
+  }
+  ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+
+  ctx.fillStyle = "#fff";
+  for (const f of fulgi) { f.y += (0.05 + f.a * 0.12) * dt; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+    ctx.globalAlpha = 0.3 + f.a * 0.6; ctx.beginPath(); ctx.arc(f.x * W + Math.sin(timp + f.f) * 10, f.y * H, (0.8 + f.a * 2.2) * U, 0, 6.3); ctx.fill(); }
+  ctx.globalAlpha = 1;
+
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  for (let i = etichete.length - 1; i >= 0; i--) {                              // numele celui care a lansat
+    const e = etichete[i]; e.t += dt; if (e.t > 1.8) { etichete.splice(i, 1); continue; }
+    ctx.globalAlpha = Math.min(1, (1.8 - e.t) * 2); ctx.font = `bold ${22 * U}px 'Segoe UI', sans-serif`;
+    ctx.lineWidth = 4 * U; ctx.strokeStyle = "rgba(0,0,0,.7)"; ctx.strokeText(e.text, e.x, e.y - 30 * U - e.t * 25 * U);
+    ctx.fillStyle = "#fff"; ctx.fillText(e.text, e.x, e.y - 30 * U - e.t * 25 * U);
+  }
+  ctx.globalAlpha = 1;
+  if (mesaj.text) {                                                             // mesajul mare de jos
+    mesaj.t += dt; let m = 62 * U; ctx.font = `bold ${m}px 'Segoe UI', sans-serif`;
+    const lat = ctx.measureText(mesaj.text).width; if (lat > W * 0.92) { m *= W * 0.92 / lat; ctx.font = `bold ${m}px 'Segoe UI', sans-serif`; }
+    const sc = mesaj.t < 0.4 ? 0.6 + mesaj.t : 1 + lumina * 0.05;
+    ctx.save(); ctx.translate(W / 2, H * 0.915); ctx.scale(sc, sc); ctx.shadowColor = "#ff8c00"; ctx.shadowBlur = m * 0.45;
+    ctx.lineWidth = m * 0.08; ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.strokeText(mesaj.text, 0, 0); ctx.fillStyle = "#ffd700"; ctx.fillText(mesaj.text, 0, 0); ctx.restore();
+  }
+  if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${flash})`; ctx.fillRect(0, 0, W, H); flash = Math.max(0, flash - dt * 3); }
+
+  if (pornit && demo && timp - ultimaComanda > 6) {                             // nimeni nu comandă: merge singur
+    urmDemo -= dt; if (urmDemo <= 0) { urmDemo = 0.7 + Math.random() * 1.2; lanseaza({ x: 10 + Math.random() * 80, y: 45 + Math.random() * 45 }, ""); }
+  }
+  requestAnimationFrame(cadru);
+}
+requestAnimationFrame(cadru);
+window.__stare = () => ({ cod, conectat, rachete: rachete.length, scantei: scantei.length, expeditori: Object.keys(expeditori), mesaj: mesaj.text });
+</script>
+</body>
+</html>

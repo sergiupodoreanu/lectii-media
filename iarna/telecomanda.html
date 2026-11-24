@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artificii – TELECOMANDA (telefon)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #06101f; color: #fff; font-family: 'Segoe UI', Tahoma, system-ui, sans-serif; padding: 12px; max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 4px 0 10px; }
+  .rand { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  input[type=text], input[type=tel] { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 10px 12px; border-radius: 10px; border: 1px solid #3a5a8c; background: #0d1d38; color: #fff; }
+  #inCod { max-width: 110px; text-align: center; letter-spacing: 4px; font-weight: bold; }
+  button { font: inherit; font-weight: bold; color: #fff; border: 1px solid #3a5a8c; background: #14305c; border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+  button.principal { background: linear-gradient(135deg, #ff3366, #ff9900); border: none; }
+  button.activ { background: linear-gradient(135deg, #e63946, #ff8c00); border-color: #fff; }
+  #stare { font-size: 14px; margin-bottom: 10px; color: #a8d8ff; }
+  .file { display: flex; gap: 6px; margin: 10px 0; }
+  .file button { flex: 1; }
+  #cer { position: relative; height: 46vh; min-height: 220px; border-radius: 14px; border: 2px dashed #3a5a8c; touch-action: none;
+         background: linear-gradient(#02030c, #0a1a44); display: flex; align-items: center; justify-content: center; color: #6f8fb8; text-align: center; overflow: hidden; }
+  .punct { position: absolute; width: 36px; height: 36px; margin: -18px; border-radius: 50%; border: 3px solid #fff; pointer-events: none; animation: pleaca .6s forwards; }
+  @keyframes pleaca { to { transform: scale(2.4); opacity: 0; } }
+  .optiuni { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .optiuni button { padding: 8px 10px; font-size: 14px; }
+  .cul { width: 38px; height: 38px; border-radius: 50%; padding: 0; }
+  textarea { width: 100%; height: 44vh; min-height: 220px; font-family: Consolas, 'Courier New', monospace; font-size: 15px; line-height: 1.4;
+             background: #0a1529; color: #d9ecff; border: 1px solid #3a5a8c; border-radius: 12px; padding: 10px; tab-size: 2; }
+  #eroare { color: #ff8a8a; font-family: Consolas, monospace; font-size: 14px; white-space: pre-wrap; min-height: 20px; margin: 6px 0; }
+  #info { color: #9be7a0; }
+  details { background: #0a1529; border: 1px solid #25406e; border-radius: 12px; padding: 8px 12px; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+  code { background: #14305c; padding: 1px 5px; border-radius: 5px; font-family: Consolas, monospace; }
+  select { font: inherit; background: #14305c; color: #fff; border: 1px solid #3a5a8c; border-radius: 10px; padding: 9px; flex: 1; }
+  .ascuns { display: none; }
+</style>
+</head>
+<body>
+<h1>🎆 Telecomanda de artificii</h1>
+<div class="rand">
+  <input type="text" id="inNume" maxlength="14" placeholder="Numele tău">
+  <input type="tel" id="inCod" maxlength="4" placeholder="COD">
+  <button class="principal" id="btnConectare">Conectează</button>
+</div>
+<div id="stare">Scrie numele și codul de pe ecranul mare, apoi apasă „Conectează”.</div>
+
+<div class="file">
+  <button id="tabButoane" class="activ">👆 Butoane</button>
+  <button id="tabScript">📜 Script</button>
+</div>
+
+<!-- ============ FILA 1: comandă cu degetul ============ -->
+<div id="filaButoane">
+  <div id="cer">Atinge aici:<br>locul atingerii = locul exploziei</div>
+  <div class="optiuni" id="culori"></div>
+  <div class="optiuni" id="tipuri"></div>
+  <div class="optiuni"><button id="btnSalva" class="principal">💥 Salvă de 7</button></div>
+</div>
+
+<!-- ============ FILA 2: spectacol scris ca program ============ -->
+<div id="filaScript" class="ascuns">
+  <div class="rand">
+    <select id="exemple"></select>
+    <button id="btnRuleaza" class="principal">▶ Rulează</button>
+    <button id="btnStop">■ Stop</button>
+  </div>
+  <textarea id="cod" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <div id="eroare"></div>
+  <details open>
+    <summary><b>Comenzile disponibile</b></summary>
+    <code>foc(x, y, culoare, tip)</code> – un artificiu. <b>x</b>: 0 = stânga … 100 = dreapta; <b>y</b>: 0 = jos … 100 = sus.<br>
+    <code>asteapta(secunde)</code> – pauză înaintea comenzii următoare.<br>
+    <code>salva(n, culoare, tip)</code> – n artificii pe toată lățimea (cel mult 12).<br>
+    <code>text("mesaj")</code> – schimbă mesajul de pe ecran.<br>
+    <code>aleator(min, max)</code> – un număr întreg la întâmplare.<br>
+    <b>Culori:</b> "rosu", "portocaliu", "auriu", "galben", "verde", "turcoaz", "albastru", "mov", "roz", "alb", "aleator".<br>
+    <b>Tipuri:</b> "sfera", "inel", "dubla", "salcie", "sclipitor", "inima", "aleator".<br>
+    Limbajul este <b>JavaScript</b>: se pot folosi variabile, <code>for</code>, <code>if</code>, funcții proprii.
+  </details>
+</div>
+
+<script src="https://unpkg.com/mqtt@5.15.0/dist/mqtt.min.js"></script>
+<script>
+/* =====================================================================
+   ZONA DE PERSONALIZARE (trebuie să fie la fel ca în artificii-ecran.html)
+   ===================================================================== */
+const CONFIG = {
+  brokere: ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"],
+  subiect: "artificii-clasa",
+  maximComenzi: 400,          // câte comenzi poate avea un script
+  durataMaxima: 120           // secunde
+};
+const el = id => document.getElementById(id);
+const CULORI = { rosu: "#ff2a2a", portocaliu: "#ff7a00", auriu: "#ffbf00", galben: "#fff200", verde: "#2bff55", turcoaz: "#00ffe5", albastru: "#2b7bff", mov: "#9d4dff", roz: "#ff4dc4", alb: "#ffffff" };
+const TIPURI = ["sfera", "inel", "dubla", "salcie", "sclipitor", "inima"];
+
+/* ------------------------------ conexiunea ------------------------------ */
+let client = null, canal = null, conectat = false, cod = "", nume = "", brokerIdx = 0;
+const parametri = new URLSearchParams(location.search);
+const listaBrokere = parametri.get("broker") ? [parametri.get("broker")] : CONFIG.brokere;
+function stare(t) { el("stare").textContent = t; }
+function conecteaza() {
+  nume = el("inNume").value.trim().slice(0, 14) || "anonim"; cod = el("inCod").value.trim();
+  if (!/^\d{4}$/.test(cod)) { stare("Codul are 4 cifre – îl vezi pe ecranul mare."); return; }
+  try { localStorage.setItem("art_nume", nume); localStorage.setItem("art_cod", cod); } catch (e) {}
+  if (canal) canal.close();
+  try { canal = new BroadcastChannel("artificii-" + cod); } catch (e) { canal = null; }      // pentru probă pe același calculator, fără internet
+  if (client) { try { client.end(true); } catch (e) {} client = null; }
+  conectat = false;
+  if (typeof mqtt === "undefined") { stare("🟡 Fără internet: comenzile ajung doar la ecranul deschis în același browser."); return; }
+  stare("se conectează…");
+  const c = client = mqtt.connect(listaBrokere[brokerIdx % listaBrokere.length], { clientId: "tel_" + Math.random().toString(16).slice(2, 10), reconnectPeriod: 0, connectTimeout: 8000, clean: true });
+  c.on("connect", () => { if (c !== client) return; conectat = true; stare("🟢 Conectat la camera " + cod + " ca „" + nume + "”."); });
+  const cazut = () => { if (c !== client) return; conectat = false; client = null; try { c.end(true); } catch (e) {} brokerIdx++; stare("🟡 Conexiune pierdută – se reîncearcă…"); setTimeout(() => { if (!client && cod) conecteaza(); }, 3000); };
+  c.on("close", cazut); c.on("error", cazut);
+}
+/* trimite o comandă către ecran: un mic text JSON publicat pe subiectul camerei */
+function trimite(comanda) {
+  if (!cod) { stare("Mai întâi conectează-te (nume + cod)."); return false; }
+  const textJson = JSON.stringify({ nume, ...comanda });
+  if (conectat) client.publish(CONFIG.subiect + "/" + cod, textJson);
+  if (canal) canal.postMessage(textJson);
+  return true;
+}
+el("btnConectare").onclick = conecteaza;
+try { el("inNume").value = localStorage.getItem("art_nume") || ""; el("inCod").value = parametri.get("cod") || localStorage.getItem("art_cod") || ""; } catch (e) {}
+
+/* ------------------------------ fila „Butoane” ------------------------------ */
+let culoareAleasa = "aleator", tipAles = "aleator";
+function butoaneOptiuni(parinte, valori, laAlegere, cuCuloare) {
+  ["aleator", ...valori].forEach((v, i) => {
+    const b = document.createElement("button");
+    if (cuCuloare && v !== "aleator") { b.className = "cul"; b.style.background = CULORI[v]; b.title = v; } else b.textContent = v;
+    if (i === 0) b.classList.add("activ");
+    b.onclick = () => { parinte.querySelectorAll("button").forEach(x => x.classList.remove("activ")); b.classList.add("activ"); laAlegere(v); };
+    parinte.appendChild(b);
+  });
+}
+butoaneOptiuni(el("culori"), Object.keys(CULORI), v => culoareAleasa = v, true);
+butoaneOptiuni(el("tipuri"), TIPURI, v => tipAles = v, false);
+el("cer").addEventListener("pointerdown", e => {
+  const r = el("cer").getBoundingClientRect();
+  const x = Math.round((e.clientX - r.left) / r.width * 100), y = Math.round((1 - (e.clientY - r.top) / r.height) * 100);
+  if (!trimite({ cmd: "foc", x, y, culoare: culoareAleasa, tip: tipAles })) return;
+  const p = document.createElement("div"); p.className = "punct"; p.style.left = (e.clientX - r.left) + "px"; p.style.top = (e.clientY - r.top) + "px";
+  p.style.borderColor = CULORI[culoareAleasa] || "#fff"; el("cer").appendChild(p); setTimeout(() => p.remove(), 650);
+});
+el("btnSalva").onclick = () => trimite({ cmd: "salva", n: 7, culoare: culoareAleasa, tip: tipAles });
+function fila(script) {
+  el("filaScript").classList.toggle("ascuns", !script); el("filaButoane").classList.toggle("ascuns", script);
+  el("tabScript").classList.toggle("activ", script); el("tabButoane").classList.toggle("activ", !script);
+}
+el("tabButoane").onclick = () => fila(false); el("tabScript").onclick = () => fila(true);
+
+/* =====================================================================
+   FILA „SCRIPT”
+   Scriptul elevului rulează o singură dată și doar ÎNSCRIE comenzile pe o
+   axă a timpului (foc la secunda 0, la 0.5, la 1 ...). Apoi comenzile sunt
+   trimise către ecran, fiecare la momentul ei.
+   ===================================================================== */
+const EXEMPLE = {
+  "1. Primul meu artificiu": `// un artificiu roșu, în mijloc, sus
+foc(50, 80, "rosu", "sfera")`,
+  "2. Trei la rând, cu pauze": `foc(20, 70, "galben", "inel")
+asteapta(1)
+foc(50, 85, "rosu", "inima")
+asteapta(1)
+foc(80, 70, "albastru", "dubla")`,
+  "3. Scara (bucla for)": `// 8 artificii care urcă de la stânga la dreapta
+for (let i = 0; i < 8; i++) {
+  foc(10 + i * 11, 40 + i * 7, "auriu", "sclipitor")
+  asteapta(0.3)
+}`,
+  "4. Tricolorul": `const culori = ["albastru", "galben", "rosu"]
+for (let k = 0; k < 3; k++) {
+  for (let i = 0; i < 3; i++) {
+    foc(25 + i * 25, 75, culori[i], "sfera")
+  }
+  asteapta(1.2)
+}
+text("LA MULȚI ANI, ROMÂNIA!")`,
+  "5. Spectacol complet": `text("3...")
+asteapta(1)
+text("2...")
+asteapta(1)
+text("1...")
+asteapta(1)
+text("LA MULȚI ANI!")
+salva(9, "auriu", "salcie")
+asteapta(1.5)
+for (let i = 0; i < 12; i++) {
+  foc(aleator(10, 90), aleator(50, 95), "aleator", "aleator")
+  asteapta(0.25)
+}
+asteapta(1)
+foc(50, 80, "rosu", "inima")
+salva(7, "alb", "sclipitor")`
+};
+for (const n in EXEMPLE) { const o = document.createElement("option"); o.textContent = n; el("exemple").appendChild(o); }
+el("exemple").onchange = () => { el("cod").value = EXEMPLE[el("exemple").value]; salveazaScript(); };
+function salveazaScript() { try { localStorage.setItem("art_script", el("cod").value); } catch (e) {} }
+el("cod").addEventListener("input", salveazaScript);
+try { el("cod").value = localStorage.getItem("art_script") || EXEMPLE["1. Primul meu artificiu"]; } catch (e) { el("cod").value = EXEMPLE["1. Primul meu artificiu"]; }
+
+let programate = [];
+function opreste() { programate.forEach(clearTimeout); programate = []; }
+function construiesteProgram(sursa) {
+  const program = []; let timp = 0;
+  const adauga = c => { if (program.length >= CONFIG.maximComenzi) throw new Error("Prea multe comenzi (maximum " + CONFIG.maximComenzi + "). Ai cumva o buclă fără sfârșit?"); program.push({ t: timp, c }); };
+  const numar = (v, nume, min, max) => { if (typeof v !== "number" || isNaN(v)) throw new Error(nume + " trebuie să fie un număr, dar este: " + JSON.stringify(v)); if (v < min || v > max) throw new Error(nume + " trebuie să fie între " + min + " și " + max + ", dar este " + v); return v; };
+  const culoare = v => { if (v === undefined) return "aleator"; if (v !== "aleator" && !(v in CULORI)) throw new Error("Culoare necunoscută: " + JSON.stringify(v) + ". Culori: " + Object.keys(CULORI).join(", ") + ", aleator"); return v; };
+  const tip = v => { if (v === undefined) return "aleator"; if (v !== "aleator" && !TIPURI.includes(v)) throw new Error("Tip necunoscut: " + JSON.stringify(v) + ". Tipuri: " + TIPURI.join(", ") + ", aleator"); return v; };
+  const unelte = {
+    foc: (x, y, c, t) => adauga({ cmd: "foc", x: numar(x, "x", 0, 100), y: numar(y, "y", 0, 100), culoare: culoare(c), tip: tip(t) }),
+    asteapta: s => { timp += numar(s, "timpul de așteptare", 0, 60); if (timp > CONFIG.durataMaxima) throw new Error("Spectacolul depășește " + CONFIG.durataMaxima + " de secunde."); },
+    salva: (n = 7, c, t) => adauga({ cmd: "salva", n: numar(n, "n", 1, 12), culoare: culoare(c), tip: tip(t) }),
+    text: m => adauga({ cmd: "text", mesaj: String(m).slice(0, 40) }),
+    aleator: (a, b) => Math.floor(numar(a, "min", -1e6, 1e6) + Math.random() * (numar(b, "max", -1e6, 1e6) - a + 1))
+  };
+  new Function(...Object.keys(unelte), '"use strict";\n' + sursa)(...Object.values(unelte));
+  return program;
+}
+function ruleaza() {
+  opreste(); el("eroare").textContent = ""; el("eroare").removeAttribute("class");
+  let program;
+  try { program = construiesteProgram(el("cod").value); }
+  catch (e) {
+    let m = e.message;                                   // mesajele browserului, traduse pe înțeles
+    if (e instanceof ReferenceError) m = "Nume necunoscut: „" + m.split(" ")[0] + "”. Verifică dacă ai scris corect comanda sau variabila.";
+    else if (e instanceof SyntaxError) m = "Greșeală de scriere (" + m + "). Verifică parantezele ( ), acoladele { } și ghilimelele.";
+    el("eroare").textContent = "⚠ Eroare: " + m; return;
+  }
+  if (!program.length) { el("eroare").textContent = "Scriptul nu conține nicio comandă."; return; }
+  if (!cod) { stare("Mai întâi conectează-te (nume + cod)."); return; }
+  const durata = program[program.length - 1].t;
+  el("eroare").id = "eroare"; el("eroare").className = ""; el("eroare").innerHTML = "<span id='info'>✔ " + program.length + " comenzi, " + durata.toFixed(1) + " s – se trimit…</span>";
+  for (const p of program) programate.push(setTimeout(() => trimite(p.c), p.t * 1000));
+  programate.push(setTimeout(() => { el("eroare").innerHTML = "<span id='info'>✔ Spectacol terminat.</span>"; }, durata * 1000 + 300));
+}
+el("btnRuleaza").onclick = ruleaza; el("btnStop").onclick = () => { opreste(); el("eroare").textContent = "Oprit."; };
+window.__test = { construiesteProgram, get conectat() { return conectat; } };
+</script>
+</body>
+</html>

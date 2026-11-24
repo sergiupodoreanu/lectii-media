@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezolvări (numai pentru profesor) – Spectacol de artificii</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; max-width: 820px; margin: 0 auto; padding: 20px; line-height: 1.55; color: #1a1a1a; }
+  h1 { font-size: 24px; border-bottom: 3px solid #14305c; padding-bottom: 6px; }
+  h2 { font-size: 17px; margin-top: 24px; color: #14305c; }
+  pre { font-family: Consolas, 'Courier New', monospace; background: #eef3fa; border-radius: 5px; padding: 10px 12px; overflow-x: auto; }
+  code { font-family: Consolas, monospace; background: #eef3fa; padding: 1px 5px; border-radius: 5px; }
+  .nota { background: #fff6dc; border-left: 4px solid #e08a00; padding: 8px 12px; }
+</style>
+</head>
+<body>
+<h1>Rezolvări – numai pentru profesor</h1>
+<p class="nota">Rezolvările sunt <b>orientative</b>: orice program care respectă cerința este corect. Toate au fost rulate în pagina <b>telecomanda.html</b>.</p>
+
+<h2>1. Primul artificiu</h2>
+<pre id="r1">foc(50, 80, "rosu", "inima")</pre>
+
+<h2>2. Stânga – centru – dreapta</h2>
+<pre id="r2">foc(15, 70, "verde", "sfera")
+asteapta(1)
+foc(50, 80, "galben", "inel")
+asteapta(1)
+foc(85, 70, "mov", "dubla")
+asteapta(1)
+text("CLASA A XII-A")</pre>
+
+<h2>3. Linia</h2>
+<pre id="r3">for (let i = 0; i &lt; 10; i++) {
+  foc(5 + i * 10, 70, "auriu", "sfera")   // x = 5, 15, 25 ... 95
+  asteapta(0.2)
+}</pre>
+<p><b>De urmărit:</b> x se calculează din contorul buclei; pasul de 10 dă distanțe egale.</p>
+
+<h2>4. Muntele</h2>
+<pre id="r4">for (let i = 0; i &lt; 9; i++) {
+  const x = 10 + i * 10                    // 10 ... 90
+  const y = 90 - Math.abs(i - 4) * 12      // maxim la i = 4 (mijloc)
+  let culoare = "alb"
+  if (i === 4) culoare = "rosu"            // vârful are altă culoare
+  foc(x, y, culoare, "sclipitor")
+  asteapta(0.3)
+}</pre>
+<p><b>Variantă acceptată:</b> două bucle (una pentru urcare, una pentru coborâre) în locul lui <code>Math.abs</code>.</p>
+
+<h2>5. Tricolorul</h2>
+<pre id="r5">const culori = ["albastru", "galben", "rosu"]
+for (let repetare = 0; repetare &lt; 3; repetare++) {
+  for (let i = 0; i &lt; 3; i++) {
+    foc(30 + i * 20, 75, culori[i], "sfera")   // fără asteapta: pornesc deodată
+  }
+  asteapta(1.5)
+}</pre>
+
+<h2>6. Numărătoarea inversă</h2>
+<pre id="r6">for (let n = 5; n &gt;= 1; n--) {
+  text(String(n))
+  asteapta(1)
+}
+text("LA MULȚI ANI!")
+salva(9, "auriu", "salcie")</pre>
+
+<h2>7. Cercul</h2>
+<pre id="r7">function cerc(cx, cy, raza, culoare) {
+  for (let i = 0; i &lt; 12; i++) {
+    const unghi = i * 2 * Math.PI / 12
+    foc(cx + raza * Math.cos(unghi), cy + raza * Math.sin(unghi), culoare, "sfera")
+    asteapta(0.1)
+  }
+}
+cerc(30, 60, 18, "turcoaz")
+asteapta(1)
+cerc(70, 60, 18, "roz")</pre>
+<p><b>De urmărit:</b> centrul și raza trebuie alese astfel încât toate punctele să rămână între 0 și 100; altfel telecomanda afișează eroare.</p>
+
+<h2>8. Proiect – exemplu de rezolvare completă</h2>
+<pre id="r8">// funcție proprie: o „cortină” de artificii de la stânga la dreapta
+function cortina(y, culoare, tip) {
+  for (let x = 10; x &lt;= 90; x += 10) {
+    foc(x, y, culoare, tip)
+    asteapta(0.15)
+  }
+}
+
+text("ÎNCEPE SPECTACOLUL!")
+asteapta(2)
+cortina(60, "albastru", "inel")
+asteapta(1)
+cortina(80, "galben", "sclipitor")
+asteapta(1)
+
+for (let i = 0; i &lt; 24; i++) {           // ploaie la întâmplare
+  foc(aleator(10, 90), aleator(50, 95), "aleator", "dubla")
+  asteapta(0.4)
+}
+
+text("LA MULȚI ANI!")
+foc(50, 85, "rosu", "inima")
+asteapta(1.5)
+for (let k = 0; k &lt; 4; k++) {            // finalul: patru salve
+  salva(12, "auriu", "salcie")
+  asteapta(1.2)
+}</pre>
+
+<h2>Greșeli frecvente</h2>
+<ul>
+  <li><b>Lipsește <code>asteapta</code> în buclă</b> – toate artificiile pornesc în același moment.</li>
+  <li><b>Ghilimele uitate la culoare</b> (<code>rosu</code> în loc de <code>"rosu"</code>) – eroarea „Nume necunoscut”.</li>
+  <li><b>Coordonate în afara intervalului 0–100</b> – eroarea indică valoarea greșită.</li>
+  <li><b>Buclă fără sfârșit</b> – telecomanda se oprește la 400 de comenzi și afișează eroare.</li>
+  <li><b>Prea multe artificii pe secundă</b> – ecranul acceptă cel mult 15 pe secundă de la un telefon; restul sunt ignorate.</li>
+</ul>
+</body>
+</html>

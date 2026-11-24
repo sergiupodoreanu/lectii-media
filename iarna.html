@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animații de iarnă în browser — Lecții</title>
+<meta name="description" content="Animații de iarnă care rulează în browser și tema „Artificii comandate de pe telefon”.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>:root{
+  --bg:#0E0F13;--bg2:#141620;--card:#181A21;--card2:#1F222C;--line:#2A2D3A;--line2:#3A3E4E;
+  --text:#ECE9E0;--muted:#9A9AA6;--dim:#6C6E7A;--acc:#F5B841;--acc-ink:#1a1204;
+  --font:"Barlow",system-ui,sans-serif;--disp:"Barlow Condensed","Barlow",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;margin:0}
+body{min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(24px,6vw,72px) clamp(16px,4vw,40px) 4rem}
+h1,h2{font-family:var(--disp);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);letter-spacing:.01em}
+.eyebrow{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+.lead{color:var(--muted);max-width:60ch;margin:.8rem 0 0;font-size:1.1rem}
+.sec{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--acc);font-size:1.2rem;margin:2.6rem 0 1rem;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+a.card{display:flex;flex-direction:column;gap:.5rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.3rem 1.4rem;text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s,background .15s}
+a.card:hover{border-color:var(--acc);background:var(--card2);transform:translateY(-2px)}
+a.card:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+a.card .tag{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;color:var(--acc);font-weight:600}
+a.card .t{font-family:var(--disp);font-size:1.5rem;line-height:1.05}
+a.card .d{color:var(--muted);font-size:.95rem}
+a.card .go{margin-top:.3rem;color:var(--acc);font-size:.9rem;font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em}
+footer{margin-top:3rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow"><a href="index.html" style="color:inherit">← Lecții</a> · Producție media · clasa a XII-a</div>
+<h1>Animații de iarnă în browser</h1>
+<p class="lead">Animații și efecte speciale scrise în HTML și JavaScript, cu sunet generat din cod. Se deschid direct în browser, fără instalare. Codul fiecărei pagini se poate citi și modifica (clic dreapta → „View page source”).</p>
+
+<div class="sec">Temă · artificii comandate de pe telefon</div>
+<div class="grid">
+<a class="card" href="iarna/tema-artificii.html">
+<span class="tag">Fișa temei · 8 cerințe</span>
+<span class="t">Spectacol de artificii programat</span>
+<span class="d">Comenzile disponibile, un exemplu și cele opt cerințe, de la un singur artificiu până la un spectacol complet scris în JavaScript, cu bucle și funcții proprii. Baremul proiectului este la sfârșit.</span>
+<span class="go">Deschide →</span>
+</a>
+<a class="card" href="iarna/artificii-ecran.html">
+<span class="tag">Pentru proiector</span>
+<span class="t">Ecranul cu artificii</span>
+<span class="d">Pagina care se deschide pe calculatorul legat la proiector. Afișează codul camerei (4 cifre) și artificiile comandate de pe telefoane, cu numele celui care le-a lansat.</span>
+<span class="go">Deschide →</span>
+</a>
+<a class="card" href="iarna/telecomanda.html">
+<span class="tag">Pentru telefon</span>
+<span class="t">Telecomanda</span>
+<span class="d">Se scriu numele și codul de pe ecranul mare. Fila „Butoane” lansează artificii cu degetul; fila „Script” rulează programul scris de elev. Pentru probă, merge și la calculator, într-o a doua filă a aceluiași browser.</span>
+<span class="go">Deschide →</span>
+</a>
+</div>
+
+<div class="sec">Animații de privit și de modificat</div>
+<div class="grid">
+<a class="card" href="iarna/spectacol-3in1.html">
+<span class="tag">3 scene · Mod Elevi</span>
+<span class="t">Spectacol de iarnă 3-în-1</span>
+<span class="d">Moșul care te prinde în sac, Moșul Turbo Nitro și artificii interactive. Butonul „Mod Elevi” schimbă textele, viteza, ninsoarea și volumul direct pe ecran.</span>
+<span class="go">Deschide →</span>
+</a>
+<a class="card" href="iarna/brad-particule.html">
+<span class="tag">Interactiv</span>
+<span class="t">Brad 3D din particule</span>
+<span class="d">Un brad format din 1 500 de puncte luminoase, care se rotește prin tragere cu mouse-ul sau cu degetul. Clic = explozie de sclipici. Parametrii sunt în blocul CONFIG de la începutul scriptului.</span>
+<span class="go">Deschide →</span>
+</a>
+<a class="card" href="iarna/iarna-webgl.html">
+<span class="tag">Three.js · WebGL</span>
+<span class="t">Iarnă 3D: brad, ninsoare, artificii</span>
+<span class="d">Scenă 3D adevărată, desenată cu biblioteca Three.js: brad cu ghirlandă, 9 000 de fulgi, viscol și artificii, cu sunet sintetizat. Are nevoie de internet pentru bibliotecă.</span>
+<span class="go">Deschide →</span>
+</a>
+</div>
+
+<footer>Paginile cu sunet pornesc sunetul numai după apăsarea butonului de start — așa cer browserele.</footer>
+</div>
+</body>
+</html>

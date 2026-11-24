@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temă – Spectacol de artificii programat de pe telefon</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; max-width: 820px; margin: 0 auto; padding: 20px; line-height: 1.55; color: #1a1a1a; }
+  h1 { font-size: 24px; border-bottom: 3px solid #e63946; padding-bottom: 6px; }
+  h2 { font-size: 18px; margin-top: 26px; color: #14305c; }
+  code, pre { font-family: Consolas, 'Courier New', monospace; background: #eef3fa; border-radius: 5px; }
+  code { padding: 1px 5px; } pre { padding: 10px 12px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #b8c6da; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3fa; }
+  .nivel { display: inline-block; font-size: 12px; font-weight: bold; color: #fff; border-radius: 10px; padding: 1px 9px; margin-left: 6px; }
+  .usor { background: #2a9d43; } .mediu { background: #e08a00; } .greu { background: #c1121f; }
+  @media print { body { padding: 0; } h2 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<h1>Temă: spectacol de artificii programat de pe telefon</h1>
+<p>Pe ecranul mare rulează pagina <b>artificii-ecran.html</b>. Pe telefon deschizi pagina <b><a href="telecomanda.html">telecomanda.html</a></b> (adresa completă apare pe ecranul mare),
+   scrii <b>numele tău</b> și <b>codul camerei</b> (cele 4 cifre de pe ecranul mare), apeși <b>Conectează</b>, apoi alegi fila <b>📜 Script</b>.
+   Programul se scrie în <b>JavaScript</b> și se pornește cu <b>▶ Rulează</b>.</p>
+
+<h2>Comenzile</h2>
+<table>
+  <tr><th>Comanda</th><th>Ce face</th></tr>
+  <tr><td><code>foc(x, y, culoare, tip)</code></td><td>Lansează un artificiu. <b>x</b>: 0 = stânga … 100 = dreapta. <b>y</b>: 0 = jos … 100 = sus.</td></tr>
+  <tr><td><code>asteapta(secunde)</code></td><td>Pauză înaintea comenzii următoare. <b>Fără pauză, comenzile pornesc în același moment.</b></td></tr>
+  <tr><td><code>salva(n, culoare, tip)</code></td><td>Lansează <b>n</b> artificii pe toată lățimea ecranului (cel mult 12).</td></tr>
+  <tr><td><code>text("mesaj")</code></td><td>Schimbă mesajul scris pe ecran (cel mult 40 de caractere).</td></tr>
+  <tr><td><code>aleator(min, max)</code></td><td>Întoarce un număr întreg la întâmplare, între <b>min</b> și <b>max</b>.</td></tr>
+</table>
+<p><b>Culori:</b> <code>"rosu"</code>, <code>"portocaliu"</code>, <code>"auriu"</code>, <code>"galben"</code>, <code>"verde"</code>, <code>"turcoaz"</code>,
+   <code>"albastru"</code>, <code>"mov"</code>, <code>"roz"</code>, <code>"alb"</code>, <code>"aleator"</code>.<br>
+   <b>Tipuri:</b> <code>"sfera"</code>, <code>"inel"</code>, <code>"dubla"</code>, <code>"salcie"</code>, <code>"sclipitor"</code>, <code>"inima"</code>, <code>"aleator"</code>.</p>
+
+<h2>Exemplu</h2>
+<pre>// trei artificii, de la stânga la dreapta, la o secundă distanță
+foc(20, 70, "galben", "inel")
+asteapta(1)
+foc(50, 85, "rosu", "inima")
+asteapta(1)
+foc(80, 70, "albastru", "dubla")</pre>
+
+<h2>Cerințe</h2>
+<ol>
+  <li><b>Primul artificiu.</b> <span class="nivel usor">ușor</span><br>
+      Lansează un singur artificiu <b>roșu</b>, de tip <b>inimă</b>, exact în <b>mijlocul</b> ecranului, în partea de sus.</li>
+  <li><b>Stânga – centru – dreapta.</b> <span class="nivel usor">ușor</span><br>
+      Lansează trei artificii de culori diferite: în stânga, în centru și în dreapta, cu <b>o secundă</b> între ele.
+      La sfârșit, schimbă mesajul de pe ecran cu numele clasei tale.</li>
+  <li><b>Linia.</b> <span class="nivel mediu">mediu</span><br>
+      Folosind o buclă <code>for</code>, lansează <b>10 artificii</b> aurii așezate pe o linie orizontală (toate la aceeași înălțime),
+      la distanțe egale, cu <b>0,2 secunde</b> între ele. <b>Nu ai voie să scrii comanda <code>foc</code> de 10 ori.</b></li>
+  <li><b>Muntele.</b> <span class="nivel mediu">mediu</span><br>
+      Lansează 9 artificii care <b>urcă</b> de la stânga până la mijloc și apoi <b>coboară</b> spre dreapta (forma literei V întoarse).
+      Cel din vârf trebuie să aibă altă culoare decât celelalte.</li>
+  <li><b>Tricolorul.</b> <span class="nivel mediu">mediu</span><br>
+      Păstrează culorile într-un <b>tablou</b>: <code>["albastru", "galben", "rosu"]</code>. Lansează cele trei culori una lângă alta,
+      în același moment, și repetă de <b>3 ori</b>, cu pauză între repetări.</li>
+  <li><b>Numărătoarea inversă.</b> <span class="nivel mediu">mediu</span><br>
+      Afișează pe ecran, cu o buclă, textele „5”, „4”, „3”, „2”, „1”, câte unul pe secundă.
+      După „1” afișează „LA MULȚI ANI!” și lansează o salvă.</li>
+  <li><b>Cercul.</b> <span class="nivel greu">greu</span><br>
+      Scrie o <b>funcție proprie</b> <code>cerc(cx, cy, raza, culoare)</code> care lansează 12 artificii așezate pe un cerc cu centrul în (cx, cy).
+      Indicație: punctul numărul <code>i</code> are unghiul <code>i * 2 * Math.PI / 12</code>, iar coordonatele se obțin cu <code>Math.cos</code> și <code>Math.sin</code>.
+      Apelează funcția de două ori, cu centre și culori diferite.</li>
+  <li><b>Proiect: spectacolul meu.</b> <span class="nivel greu">greu</span><br>
+      Compune un spectacol de <b>20–40 de secunde</b> care conține obligatoriu:
+      <b>cel puțin o buclă</b>, <b>cel puțin o funcție proprie</b>, <b>cel puțin o schimbare de text</b>,
+      <b>cel puțin 4 tipuri</b> de artificii și un <b>final</b> mai puternic decât restul. Spectacolul se prezintă pe ecranul mare.</li>
+</ol>
+
+<h2>Cum se notează proiectul (cerința 8)</h2>
+<table>
+  <tr><th>Criteriu</th><th>Puncte</th></tr>
+  <tr><td>Programul rulează fără erori și durează 20–40 de secunde</td><td>2</td></tr>
+  <tr><td>Folosește corect cel puțin o buclă</td><td>2</td></tr>
+  <tr><td>Folosește o funcție proprie, apelată de cel puțin două ori</td><td>2</td></tr>
+  <tr><td>Text pe ecran, cel puțin 4 tipuri de artificii, final distinct</td><td>2</td></tr>
+  <tr><td>Cod ordonat: aliniere, nume de variabile clare, comentarii</td><td>1</td></tr>
+  <tr><td>Din oficiu</td><td>1</td></tr>
+</table>
+</body>
+</html>

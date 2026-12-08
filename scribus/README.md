@@ -56,6 +56,29 @@ Scripturile 13 și 15 conțin același „motor 3D” (≈60 de linii): rotire �
 
 Cadrele gri „FOTO” sunt cadre de imagine goale: clic dreapta → **Get Image** (Ctrl+I) și pui poza reală. Textul din coloane este text de umplutură – se înlocuiește cu articolul.
 
+## Culoare, tipar și ambalaj (19–26)
+
+| Script | Ce face | Ce învață elevii |
+|---|---|---|
+| 19_diplome_in_serie.py | Câte o diplomă A4 pentru fiecare elev din listă (CSV `nume;clasa;premiu` sau lista de exemplu) | Documente în serie, ierarhia textului, ornamente din forme simple |
+| 20_cerc_cromatic_armonii.py | Cercul cromatic cu 24 de nuanțe și 5 armonii pentru nuanța aleasă, cu valori hex și CMYK | Modelul HSV, relațiile dintre culori, RGB - CMYK |
+| 21_specimen_fonturi.py | Catalog cu fonturile instalate, toate cu același text cu diacritice | Familii de fonturi, diacritice corecte, paginare automată |
+| 22_afis_generativ.py | Afiș A3 din plăci Truchet; alt număr de pornire = alt afiș | Grilă, modul repetat, paletă restrânsă |
+| 23_plansa_test_tipar.py | Planșă de control: semne de tăiere și registru, bara CMYK, scări de ton, linii fine, text mic, steaua Siemens | Culorile de tipar, procentul de raster, controlul colii de probă |
+| 24_desfasurata_cutie.py | Desfășurata unei cutii pliante la dimensiunile L, l, H cerute; tăiere și biguire pe straturi separate | Ambalaj, tăiere / biguire, lucrul pe straturi |
+| 25_cod_bare_ean13.py | Cod de bare EAN-13 corect, cu cifra de control calculată și explicată; etichetă de produs | Structura codului, cifra de control, desen vectorial |
+| 26_labirint.py | Labirint nou la fiecare rulare; rezolvarea pe un strat ascuns | Straturi vizibile / ascunse, pagină de activități |
+
+Idei de exerciții:
+- 19: faceți în Excel lista clasei, salvați-o CSV (UTF-8) și scoateți diplomele; schimbați culorile chenarului.
+- 20: alegeți o armonie și faceți cu ea o carte de vizită.
+- 21: găsiți trei fonturi fără diacritice românești și trei care le au.
+- 22: adăugați o paletă nouă în lista `PALETE`; schimbați grosimea benzilor (0.42 și 0.10).
+- 23: exportați PDF, tipăriți la imprimanta din laborator și notați cea mai subțire linie vizibilă.
+- 24: faceți cutia pentru un produs real (măsurați-l), puneți grafica pe stratul „Grafica”.
+- 25: calculați de mână cifra de control pentru un cod de pe un produs și verificați cu scriptul.
+- 26: afișați stratul „Rezolvare”; modificați scriptul ca intrarea să fie la mijlocul laturii de sus.
+
 ## Șabloane pentru tipar (din lecția „Fișierele PDF”)
 
 | Script | Ce face |

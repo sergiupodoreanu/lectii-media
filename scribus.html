@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scripturi Scribus — Prof. Sergiu Podoreanu</title>
-<meta name="description" content="21 de scripturi Python pentru Scribus: artă generativă, efecte, desen tehnic, machete de publicații și șabloane pentru tipar.">
+<meta name="description" content="29 de scripturi Python pentru Scribus: artă generativă, efecte, desen tehnic, machete de publicații și șabloane pentru tipar.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>:root{
@@ -52,7 +52,7 @@ footer{margin-top:3rem;color:var(--dim);font-size:.85rem;border-top:1px solid va
 <a class="back" href="index.html">← Toate lecțiile</a>
 <div class="eyebrow">Producție media · clasa a XII-a · Scribus</div>
 <h1>Scripturi Scribus</h1>
-<p class="lead">21 de programe scurte care desenează singure în Scribus: de la o mandala la o revistă întreagă. Se descarcă, se rulează și apoi se modifică.</p>
+<p class="lead">29 de programe scurte care desenează singure în Scribus: de la o mandala la o revistă întreagă. Se descarcă, se rulează și apoi se modifică.</p>
 
 <div class="box">
 <h2>Cuvinte noi</h2>
@@ -277,6 +277,90 @@ footer{margin-top:3rem;color:var(--dim);font-size:.85rem;border-top:1px solid va
 <p>Pliant A4 față-verso, cu cele 3 panouri în ordinea corectă pentru pliere.</p>
 <dl><dt>Cere</dt><dd>titlul și subtitlul</dd><dt>Se învață</dt><dd>ordinea panourilor la pliere; semne de pliere</dd></dl>
 <a class="dl" href="scribus/18_pliant_trei.py" download>Descarcă scriptul</a>
+</div>
+</article>
+</div>
+<div class="sec">Culoare, tipar și ambalaj</div>
+<p class="sub">Unelte pentru atelierul de producție: culoare, fonturi, control de tipar, ambalaj, documente în serie.</p>
+<div class="grid">
+<article class="card">
+<img src="imagini/scribus/19.jpg" alt="Rezultatul scriptului 19_diplome_in_serie.py" loading="lazy">
+<div class="b">
+<span class="tag">19_diplome_in_serie.py</span>
+<h3>Diplome în serie</h3>
+<p>Câte o diplomă A4 pentru fiecare elev dintr-o listă, cu chenar, ornamente și sigiliu.</p>
+<dl><dt>Cere</dt><dd>fișierul CSV (nume;clasa;premiu), concursul, data</dd><dt>Se învață</dt><dd>documente în serie; ierarhia textului</dd></dl>
+<a class="dl" href="scribus/19_diplome_in_serie.py" download>Descarcă scriptul</a>
+</div>
+</article>
+<article class="card">
+<img src="imagini/scribus/20.jpg" alt="Rezultatul scriptului 20_cerc_cromatic_armonii.py" loading="lazy">
+<div class="b">
+<span class="tag">20_cerc_cromatic_armonii.py</span>
+<h3>Cercul cromatic și armoniile</h3>
+<p>Cercul cromatic cu 24 de nuanțe și cinci armonii pentru nuanța aleasă, cu valori hex și CMYK.</p>
+<dl><dt>Cere</dt><dd>nuanța de bază, în grade</dd><dt>Se învață</dt><dd>modelul HSV; relațiile dintre culori; RGB și CMYK</dd></dl>
+<a class="dl" href="scribus/20_cerc_cromatic_armonii.py" download>Descarcă scriptul</a>
+</div>
+</article>
+<article class="card">
+<img src="imagini/scribus/21.jpg" alt="Rezultatul scriptului 21_specimen_fonturi.py" loading="lazy">
+<div class="b">
+<span class="tag">21_specimen_fonturi.py</span>
+<h3>Catalog de fonturi</h3>
+<p>Fonturile instalate pe calculator, scrise toate cu același text cu diacritice românești.</p>
+<dl><dt>Cere</dt><dd>textul de probă, numărul de fonturi, un filtru</dd><dt>Se învață</dt><dd>familii de fonturi; diacritice corecte; paginare automată</dd></dl>
+<a class="dl" href="scribus/21_specimen_fonturi.py" download>Descarcă scriptul</a>
+</div>
+</article>
+<article class="card">
+<img src="imagini/scribus/22.jpg" alt="Rezultatul scriptului 22_afis_generativ.py" loading="lazy">
+<div class="b">
+<span class="tag">22_afis_generativ.py</span>
+<h3>Afiș generativ</h3>
+<p>Afiș A3 din plăci cu arce de cerc rotite la întâmplare; alt număr de pornire dă alt afiș.</p>
+<dl><dt>Cere</dt><dd>numărul de pornire, plăcile pe lățime, titlul</dd><dt>Se învață</dt><dd>grila; modulul repetat; paleta restrânsă</dd></dl>
+<a class="dl" href="scribus/22_afis_generativ.py" download>Descarcă scriptul</a>
+</div>
+</article>
+<article class="card">
+<img src="imagini/scribus/23.jpg" alt="Rezultatul scriptului 23_plansa_test_tipar.py" loading="lazy">
+<div class="b">
+<span class="tag">23_plansa_test_tipar.py</span>
+<h3>Planșă de test pentru tipar</h3>
+<p>Semne de tăiere și de registru, bara CMYK, scări de ton, linii fine, text mic și steaua Siemens.</p>
+<dl><dt>Cere</dt><dd>nimic</dd><dt>Se învață</dt><dd>culorile de tipar; procentul de raster; controlul colii de probă</dd></dl>
+<a class="dl" href="scribus/23_plansa_test_tipar.py" download>Descarcă scriptul</a>
+</div>
+</article>
+<article class="card">
+<img src="imagini/scribus/24.jpg" alt="Rezultatul scriptului 24_desfasurata_cutie.py" loading="lazy">
+<div class="b">
+<span class="tag">24_desfasurata_cutie.py</span>
+<h3>Desfășurata unei cutii</h3>
+<p>Desfășurata unei cutii pliante la dimensiunile cerute, cu tăierea și biguirea pe straturi separate.</p>
+<dl><dt>Cere</dt><dd>lungimea, lățimea și înălțimea cutiei</dd><dt>Se învață</dt><dd>ambalaj; tăiere și biguire; lucrul pe straturi</dd></dl>
+<a class="dl" href="scribus/24_desfasurata_cutie.py" download>Descarcă scriptul</a>
+</div>
+</article>
+<article class="card">
+<img src="imagini/scribus/25.jpg" alt="Rezultatul scriptului 25_cod_bare_ean13.py" loading="lazy">
+<div class="b">
+<span class="tag">25_cod_bare_ean13.py</span>
+<h3>Cod de bare EAN-13</h3>
+<p>Cod de bare corect, cu cifra de control calculată pas cu pas, mărit și pe o etichetă de produs.</p>
+<dl><dt>Cere</dt><dd>primele 12 cifre ale codului</dd><dt>Se învață</dt><dd>structura codului; cifra de control; desen vectorial</dd></dl>
+<a class="dl" href="scribus/25_cod_bare_ean13.py" download>Descarcă scriptul</a>
+</div>
+</article>
+<article class="card">
+<img src="imagini/scribus/26.jpg" alt="Rezultatul scriptului 26_labirint.py" loading="lazy">
+<div class="b">
+<span class="tag">26_labirint.py</span>
+<h3>Labirint</h3>
+<p>Labirint nou la fiecare rulare, cu rezolvarea desenată pe un strat ascuns.</p>
+<dl><dt>Cere</dt><dd>celulele pe lățime, titlul paginii</dd><dt>Se învață</dt><dd>straturi vizibile și ascunse; pagină de activități</dd></dl>
+<a class="dl" href="scribus/26_labirint.py" download>Descarcă scriptul</a>
 </div>
 </article>
 </div>

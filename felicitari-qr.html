@@ -111,6 +111,56 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;color:var(--acc)
 </ol>
 </div>
 
+<div class="box" id="rulare">
+<h2>Cum se rulează scriptul</h2>
+<ol>
+<li>Se descarcă scriptul cu butonul <strong>Descarcă scriptul</strong> de mai jos și se ține minte folderul (de obicei <strong>Descărcări</strong>).</li>
+<li>Se deschide <strong>Scribus 1.6</strong>. Nu trebuie deschis niciun document: scriptul își face singur pagina.</li>
+<li>Din meniu: <kbd>Script</kbd> → <kbd>Execute Script…</kbd> și se alege fișierul <strong>39_felicitare_qr.py</strong>.</li>
+<li>Apar pe rând patru ferestre. În fiecare se scrie răspunsul și se apasă <kbd>OK</kbd>:
+<ul>
+<li><strong>Pentru cine</strong> este felicitarea, de exemplu <em>Maria</em>;</li>
+<li><strong>De la cine</strong>, de exemplu <em>Andrei</em>;</li>
+<li><strong>Mesajul</strong>, cel mult 120 de caractere;</li>
+<li><strong>Tema</strong>: se scrie <strong>1</strong> (brad), <strong>2</strong> (om de zăpadă) sau <strong>3</strong> (artificii).</li>
+</ul></li>
+<li>Scriptul desenează felicitarea în câteva secunde. Codul QR este în dreapta.</li>
+<li>Se verifică pe ecran: se scanează codul cu telefonul direct de pe monitor.</li>
+<li>Se salvează: <kbd>File</kbd> → <kbd>Export</kbd> → <kbd>Save as PDF…</kbd>, apoi se tipărește PDF-ul la <strong>100 %</strong>.</li>
+</ol>
+<p class="sub" style="margin-top:.8rem">La <strong>40_felicitari_qr_clasa.py</strong> prima fereastră cere fișierul CSV. Dacă se apasă <kbd>Cancel</kbd>, scriptul folosește lista de exemplu din interiorul lui.</p>
+</div>
+
+<div class="box" id="modificare">
+<h2>Cum se modifică scriptul</h2>
+<p class="sub">Fișierul <strong>.py</strong> se deschide cu <strong>Notepad</strong> (clic dreapta → Deschidere cu). Se caută cu <kbd>Ctrl</kbd>+<kbd>F</kbd> textul din coloana „Se caută”, se schimbă <strong>o singură valoare</strong>, se salvează cu <kbd>Ctrl</kbd>+<kbd>S</kbd> și se rulează din nou în Scribus.</p>
+<dl>
+<dt>Culoarea fondului</dt>
+<dd>Se caută <code>culoare("Noapte", 14, 30, 72)</code>. Cele trei numere sunt roșu, verde, albastru, între 0 și 255. Pentru un fond vișiniu: <code>culoare("Noapte", 90, 10, 30)</code>. Culoarea trebuie să rămână închisă, pentru că tot cu ea se desenează și codul QR.</dd>
+<dt>Culoarea numelui</dt>
+<dd>Se caută <code>culoare("Auriu", 255, 215, 106)</code> și se schimbă numerele.</dd>
+<dt>Textele de pe felicitare</dt>
+<dd>Se caută textul dintre ghilimele, de exemplu <code>"Felicitarea ta prinde viață"</code> sau <code>"Crăciun fericit,"</code>, și se scrie altul. Ghilimelele rămân.</dd>
+<dt>Mărimea codului QR</dt>
+<dd>Se caută <code>latura = 76.0</code> (în milimetri). Mai mic de 40 mm se scanează greu.</dd>
+<dt>Mesajul propus în fereastră</dt>
+<dd>Se caută <code>"Sărbători cu zăpadă, colinde și multe bucurii!"</code> și se înlocuiește cu mesajul clasei.</dd>
+<dt>Lungimea maximă a mesajului</dt>
+<dd>Se caută <code>[:120]</code>. Un număr mai mare dă un cod mai des, mai greu de scanat.</dd>
+<dt>Lista de exemplu (scriptul 40)</dt>
+<dd>Se caută <code>EXEMPLU = [</code>. Fiecare rând este o felicitare: <code>("pentru cine", "de la cine", "mesajul", "tema"),</code>. Se pot adăuga rânduri la fel.</dd>
+<dt>Pagina pe care o deschide codul</dt>
+<dd>Se caută <code>ADRESA = </code>. Cine își face propria pagină animată pune aici adresa ei.</dd>
+</dl>
+<ul style="margin-top:.8rem">
+<li>Rândurile care încep cu <strong>#</strong> sunt explicații; ele spun ce face partea de dedesubt.</li>
+<li>Spațiile de la începutul rândurilor nu se șterg și nu se adaugă: în Python ele arată ce rânduri țin împreună.</li>
+<li>Partea dintre <code>GENERATOR DE COD QR</code> și <code>def deseneaza_qr</code> calculează codul. Nu se modifică: o singură cifră schimbată dă un cod care nu se mai citește.</li>
+<li>Dacă scriptul nu mai pornește, Scribus arată rândul cu greșeala. Cel mai simplu este să se revină la varianta descărcată.</li>
+<li>După orice modificare se scanează din nou codul, înainte de tipărit.</li>
+</ul>
+</div>
+
 <div class="sec" id="scripturi">Scripturile</div>
 <p class="sub">Se rulează din Scribus: <kbd>Script</kbd> → <kbd>Execute Script…</kbd>. Codul QR este calculat de script, fără biblioteci și fără internet.</p>
 <div class="grid">

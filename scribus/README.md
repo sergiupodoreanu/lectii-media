@@ -117,6 +117,32 @@ Idei de exerciții:
 - 37: lipiți trei benzi cap la cap; desenați o jumătate de figură nouă (stea, clopoțel) care atinge marginea.
 - 38: schimbați `N` (numărul de fâșii) și `LUNG`; ce diametru are globul din fâșii de 200 mm?
 
+## Coduri QR și felicitare animată (39–41)
+
+Rulare: în Scribus, **Script > Execute Script...**. Verificate în Scribus 1.6.1; fiecare cod QR tipărit a fost citit înapoi cu un cititor de coduri.
+
+| Script | Ce face | Ce învață elevii |
+|---|---|---|
+| 39_felicitare_qr.py | O felicitare A5 cu desen și cod QR; codul deschide pe telefon felicitarea animată cu numele și mesajul cerute | Legătura dintre tipar și web; ce conține un cod QR |
+| 40_felicitari_qr_clasa.py | Câte o felicitare cu cod QR pentru fiecare rând din CSV (`pentru_cine;de_la_cine;mesaj;tema`), 4 pe pagină, cu linii de tăiere | Documente în serie cu date variabile |
+| 41_cod_qr.py | Afiș A4 cu un cod QR mare pentru orice text sau adresă | Părțile unui cod QR; vectorial față de imagine |
+
+**felicitare.html** este pagina animată. Trebuie să fie publicată la adresa din variabila `ADRESA` din scripturi
+(`https://sergiupodoreanu.github.io/lectii-media/felicitare.html`), altfel codurile nu au ce deschide.
+
+Adresa din cod arată așa: `.../felicitare.html#c=Maria&d=Andrei&m=Mesajul&t=1`
+- `c` = pentru cine, `d` = de la cine, `m` = mesajul, `t` = tema (1 brad, 2 om de zăpadă, 3 artificii);
+- tot ce este după `#` rămâne în telefon, nu se trimite la server;
+- la atingerea ecranului apar artificii și se aude „Jingle Bells”.
+
+Codul QR este calculat de script (mod octeți, nivel de corecție M, versiunile 1-15, cel mult 412 octeți), fără biblioteci și fără internet.
+
+Idei de exerciții:
+- 39: faceți o felicitare pentru un coleg, tipăriți-o și scanați-o; schimbați tema.
+- 40: faceți în Excel lista clasei, salvați-o „CSV UTF-8” cu `;` între coloane și tipăriți felicitările.
+- 41: faceți un afiș cu codul QR al paginii școlii; ce se întâmplă cu desimea codului dacă adresa e mai lungă?
+- Acoperiți cu degetul un colț al codului și scanați din nou: de ce mai merge? (nivelul de corecție)
+
 ## Șabloane pentru tipar (din lecția „Fișierele PDF”)
 
 | Script | Ce face |

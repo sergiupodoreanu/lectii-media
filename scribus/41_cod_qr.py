@@ -1,0 +1,392 @@
+# -*- coding: utf-8 -*-
+"""
+41 - COD QR PENTRU ORICE TEXT SAU ADRESĂ
+Face un afiș A4 cu un cod QR mare pentru textul sau adresa de internet
+scrisă la rulare (pagina școlii, un formular, orarul, un mesaj). Codul este
+calculat de script, fără biblioteci și fără internet, și desenat vectorial,
+deci se poate mări oricât fără să piardă din claritate.
+
+Ce învață elevii: părțile unui cod QR (cele trei repere din colțuri,
+marginea albă de 4 module), de ce un text mai lung dă un cod mai des,
+desen vectorial față de imagine.
+Rulare: Script > Execute Script... > 41_cod_qr.py
+"""
+import math
+import sys
+try:
+    import scribus
+except ImportError:
+    print("Scriptul se rulează din Scribus: Script > Execute Script...")
+    sys.exit(1)
+
+MM = scribus.UNIT_MILLIMETERS
+
+
+def alege_font(preferate):
+    """Întoarce primul font din listă care este instalat pe calculator."""
+    instalate = scribus.getFontNames()
+    for nume in preferate:
+        if nume in instalate:
+            return nume
+    return instalate[0]
+
+
+F_NORMAL = alege_font(["Arial Regular", "Liberation Sans Regular", "DejaVu Sans Book"])
+F_BOLD = alege_font(["Arial Bold", "Liberation Sans Bold", "DejaVu Sans Bold"])
+
+
+def culoare(nume, r, g, b):
+    """Definește o culoare RGB (0-255) în document."""
+    scribus.defineColorRGB(nume, int(r), int(g), int(b))
+    return nume
+
+
+def text(x, y, w, h, continut, marime, col="Black", aliniere=0, font=None):
+    """Creează un cadru de text. aliniere: 0 = stânga, 1 = centru, 2 = dreapta."""
+    t = scribus.createText(x, y, w, h)
+    scribus.setText(continut, t)
+    scribus.setFont(font or F_NORMAL, t)
+    scribus.setFontSize(marime, t)
+    scribus.setTextColor(col, t)
+    scribus.setTextAlignment(aliniere, t)
+    return t
+
+
+def forma(obiect, umplere="None", contur="None", grosime=0.0):
+    """Stabilește umplerea și conturul unui obiect (grosimea în puncte)."""
+    scribus.setFillColor(umplere, obiect)
+    scribus.setLineColor(contur, obiect)
+    scribus.setLineWidth(grosime, obiect)
+    return obiect
+
+
+def intreaba(titlu, mesaj, implicit):
+    """Dialog cu valoare implicită; întoarce textul introdus."""
+    r = scribus.valueDialog(titlu, mesaj, str(implicit))
+    return r if r else str(implicit)
+
+
+def document(latime, inaltime, margine=10.0):
+    """Document nou cu dimensiunile date în milimetri."""
+    scribus.newDocument((float(latime), float(inaltime)),
+                        (margine, margine, margine, margine),
+                        scribus.PORTRAIT, 1, MM, scribus.PAGE_1, 0, 1)
+
+
+# ---- liniile de pe șabloane ----
+# Fiecare linie se desenează de două ori: întâi un contur alb, mai gros,
+# apoi linia colorată. Așa se vede clar și peste zonele colorate sau negre.
+GROS_TAIERE = 2.2      # grosimi în puncte
+GROS_INDOIRE = 1.0
+
+
+def linii_sablon():
+    culoare("Taiere", 225, 0, 0)
+    culoare("Vale", 0, 60, 225)
+    culoare("Munte", 150, 0, 200)
+    culoare("Halou", 255, 255, 255)
+
+
+def linie(puncte, col, gros, stil=None, inchis=False):
+    """Linie frântă cu contur alb dedesubt. stil: None = continuă."""
+    for (c, g) in (("Halou", gros + 1.8), (col, gros)):
+        p = scribus.createPolygon(list(puncte)) if inchis else scribus.createPolyLine(list(puncte))
+        forma(p, "None", c, g)
+        if stil is not None and c != "Halou":
+            scribus.setLineStyle(stil, p)
+    return p
+
+
+def taiere(puncte, inchis=False):
+    """Linie de tăiere: roșie, punctată, groasă."""
+    return linie(puncte, "Taiere", GROS_TAIERE, scribus.LINE_DOT, inchis)
+
+
+def indoire(x1, y1, x2, y2, munte=False):
+    """Linie de îndoire: linie plină; vale = albastru, munte = mov."""
+    return linie([x1, y1, x2, y2], "Munte" if munte else "Vale", GROS_INDOIRE)
+
+
+def legenda(x, y, cu_munte=True):
+    """Legenda liniilor, cu colțul stânga-sus în (x, y)."""
+    taiere([x, y + 2, x + 22, y + 2])
+    text(x + 25, y, 70, 5, "SE TAIE (roșu, linie punctată groasă)", 8, "Black", 0, F_BOLD)
+    indoire(x, y + 8, x + 22, y + 8)
+    text(x + 25, y + 6, 70, 5, "SE ÎNDOAIE „vale” (albastru, linie plină)", 8, "Black", 0, F_BOLD)
+    if cu_munte:
+        indoire(x, y + 14, x + 22, y + 14, True)
+        text(x + 25, y + 12, 70, 5, "SE ÎNDOAIE „munte” (mov, linie plină)", 8, "Black", 0, F_BOLD)
+
+
+
+# =====================================================================
+#  GENERATOR DE COD QR (scris în Python simplu, fără biblioteci)
+#  Mod „octeți”, nivel de corecție M (se pot reface aprox. 15 % din
+#  module), versiunile 1-15 (cel mult 412 octeți).
+# =====================================================================
+# pentru fiecare versiune: (octeți de corecție pe bloc, [(număr de blocuri, octeți de date pe bloc), ...])
+QR_BLOCURI = {
+    1: (10, [(1, 16)]), 2: (16, [(1, 28)]), 3: (26, [(1, 44)]), 4: (18, [(2, 32)]),
+    5: (24, [(2, 43)]), 6: (16, [(4, 27)]), 7: (18, [(4, 31)]), 8: (22, [(2, 38), (2, 39)]),
+    9: (22, [(3, 36), (2, 37)]), 10: (26, [(4, 43), (1, 44)]), 11: (30, [(1, 50), (4, 51)]),
+    12: (22, [(6, 36), (2, 37)]), 13: (22, [(8, 37), (1, 38)]), 14: (24, [(4, 40), (5, 41)]),
+    15: (24, [(5, 41), (5, 42)]),
+}
+# pozițiile reperelor de aliniere
+QR_REPERE = {1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38],
+             8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50], 11: [6, 30, 54], 12: [6, 32, 58],
+             13: [6, 34, 62], 14: [6, 26, 46, 66], 15: [6, 26, 48, 70]}
+
+# tabelele corpului Galois GF(256), folosite la codul Reed-Solomon
+QR_EXP = [0] * 512
+QR_LOG = [0] * 256
+_x = 1
+for _i in range(255):
+    QR_EXP[_i] = _x
+    QR_LOG[_x] = _i
+    _x <<= 1
+    if _x & 0x100:
+        _x ^= 0x11D
+for _i in range(255, 512):
+    QR_EXP[_i] = QR_EXP[_i - 255]
+
+
+def qr_corectie(date, n):
+    """Cei n octeți de corecție Reed-Solomon pentru lista de octeți „date”."""
+    gen = [1]
+    for i in range(n):                                  # polinomul generator
+        urm = [0] * (len(gen) + 1)
+        for j, c in enumerate(gen):
+            urm[j] ^= c
+            if c:
+                urm[j + 1] ^= QR_EXP[QR_LOG[c] + i]
+        gen = urm
+    rest = [0] * n
+    for b in date:
+        f = b ^ rest[0]
+        rest = rest[1:] + [0]
+        if f:
+            for j in range(n):
+                if gen[j + 1]:
+                    rest[j] ^= QR_EXP[QR_LOG[gen[j + 1]] + QR_LOG[f]]
+    return rest
+
+
+def qr_bch(valoare, biti, generator):
+    """Restul împărțirii folosit la informația de format și de versiune."""
+    lung = generator.bit_length()
+    v = valoare << (lung - 1)
+    while v.bit_length() >= lung:
+        v ^= generator << (v.bit_length() - lung)
+    return (valoare << (lung - 1)) | v
+
+
+def qr_matrice(text):
+    """Întoarce codul QR al textului ca listă de rânduri cu True (negru) / False (alb)."""
+    octeti = list(text.encode("utf-8"))
+    # 1. cea mai mică versiune în care încape textul
+    for versiune in range(1, 16):
+        ec, grupuri = QR_BLOCURI[versiune]
+        capacitate = sum(nr * lung for nr, lung in grupuri)
+        antet = 12 if versiune < 10 else 20             # 4 biți mod + 8 sau 16 biți lungime
+        if len(octeti) * 8 + antet <= capacitate * 8:
+            break
+    else:
+        raise ValueError("Textul este prea lung pentru codul QR (maximum 412 octeți).")
+
+    # 2. șirul de biți: mod, lungime, date, terminator, completare
+    biti = [0, 1, 0, 0]
+    nb = 8 if versiune < 10 else 16
+    biti += [(len(octeti) >> i) & 1 for i in range(nb - 1, -1, -1)]
+    for o in octeti:
+        biti += [(o >> i) & 1 for i in range(7, -1, -1)]
+    biti += [0] * min(4, capacitate * 8 - len(biti))
+    biti += [0] * (-len(biti) % 8)
+    date = [int("".join(map(str, biti[i:i + 8])), 2) for i in range(0, len(biti), 8)]
+    completare = [0xEC, 0x11]
+    while len(date) < capacitate:
+        date.append(completare[(len(date) - len(biti) // 8) % 2])
+
+    # 3. împărțirea în blocuri, corecția și întrețeserea
+    blocuri, corectii, poz = [], [], 0
+    for nr, lung in grupuri:
+        for _ in range(nr):
+            bloc = date[poz:poz + lung]
+            poz += lung
+            blocuri.append(bloc)
+            corectii.append(qr_corectie(bloc, ec))
+    sir = []
+    for i in range(max(len(b) for b in blocuri)):
+        sir += [b[i] for b in blocuri if i < len(b)]
+    for i in range(ec):
+        sir += [c[i] for c in corectii]
+
+    # 4. matricea și modulele fixe
+    n = 17 + 4 * versiune
+    m = [[None] * n for _ in range(n)]
+
+    def pune(r, c, v):
+        if 0 <= r < n and 0 <= c < n:
+            m[r][c] = v
+
+    for (r0, c0) in ((0, 0), (0, n - 7), (n - 7, 0)):   # cele trei repere mari, cu marginea albă
+        for r in range(-1, 8):
+            for c in range(-1, 8):
+                negru = 0 <= r <= 6 and 0 <= c <= 6 and (r in (0, 6) or c in (0, 6) or (2 <= r <= 4 and 2 <= c <= 4))
+                pune(r0 + r, c0 + c, negru)
+    rep = QR_REPERE[versiune]
+    for r0 in rep:                                      # reperele de aliniere (nu și în colțuri)
+        for c0 in rep:
+            if m[r0][c0] is None:
+                for r in range(-2, 3):
+                    for c in range(-2, 3):
+                        m[r0 + r][c0 + c] = max(abs(r), abs(c)) != 1
+    for i in range(8, n - 8):                           # liniile de sincronizare
+        if m[6][i] is None:
+            m[6][i] = (i % 2 == 0)
+        if m[i][6] is None:
+            m[i][6] = (i % 2 == 0)
+    m[n - 8][8] = True                                  # modulul mereu negru
+    # locurile rezervate pentru informația de format (se completează la pasul 6)
+    rezervat = [(8, i) for i in range(9)] + [(i, 8) for i in range(9)] + \
+               [(8, n - 1 - i) for i in range(8)] + [(n - 1 - i, 8) for i in range(7)]
+    for (r, c) in rezervat:
+        if m[r][c] is None:
+            m[r][c] = False
+    if versiune >= 7:                                   # informația de versiune
+        v = qr_bch(versiune, 6, 0x1F25)
+        for i in range(18):
+            bit = bool((v >> i) & 1)
+            m[i // 3][n - 11 + i % 3] = bit
+            m[n - 11 + i % 3][i // 3] = bit
+    fix = [[x is not None for x in rand] for rand in m]
+
+    # 5. așezarea datelor, în zigzag, de la colțul din dreapta-jos
+    bsir = []
+    for o in sir:
+        bsir += [(o >> i) & 1 for i in range(7, -1, -1)]
+    k, sus, c = 0, True, n - 1
+    while c > 0:
+        if c == 6:
+            c -= 1
+        for r in (range(n - 1, -1, -1) if sus else range(n)):
+            for cc in (c, c - 1):
+                if not fix[r][cc]:
+                    m[r][cc] = bool(bsir[k]) if k < len(bsir) else False
+                    k += 1
+        sus = not sus
+        c -= 2
+
+    # 6. alegerea măștii cu cea mai mică penalizare și informația de format
+    masti = [lambda r, c: (r + c) % 2 == 0, lambda r, c: r % 2 == 0, lambda r, c: c % 3 == 0,
+             lambda r, c: (r + c) % 3 == 0, lambda r, c: (r // 2 + c // 3) % 2 == 0,
+             lambda r, c: (r * c) % 2 + (r * c) % 3 == 0, lambda r, c: ((r * c) % 2 + (r * c) % 3) % 2 == 0,
+             lambda r, c: ((r + c) % 2 + (r * c) % 3) % 2 == 0]
+
+    def cu_masca(nr):
+        q = [[(m[r][c] != masti[nr](r, c)) if not fix[r][c] else m[r][c] for c in range(n)] for r in range(n)]
+        f = qr_bch(nr, 5, 0x537) ^ 0x5412               # nivelul M are biții 00
+        fb = [bool((f >> i) & 1) for i in range(15)]    # fb[0] = bitul cel mai puțin semnificativ
+        for i in range(6):                              # prima copie, lângă reperul din stânga-sus
+            q[i][8] = fb[i]
+        q[7][8], q[8][8], q[8][7] = fb[6], fb[7], fb[8]
+        for i in range(9, 15):
+            q[8][14 - i] = fb[i]
+        for i in range(8):                              # a doua copie, împărțită între celelalte două repere
+            q[8][n - 1 - i] = fb[i]
+        for i in range(8, 15):
+            q[n - 15 + i][8] = fb[i]
+        q[n - 8][8] = True
+        return q
+
+    def penalizare(q):
+        p = 0
+        linii = q + [list(col) for col in zip(*q)]
+        for linie in linii:                             # șiruri de 5 sau mai multe module la fel
+            lung = 1
+            for i in range(1, n):
+                if linie[i] == linie[i - 1]:
+                    lung += 1
+                else:
+                    if lung >= 5:
+                        p += lung - 2
+                    lung = 1
+            if lung >= 5:
+                p += lung - 2
+            s = "".join("1" if x else "0" for x in linie)
+            p += 40 * (s.count("10111010000") + s.count("00001011101"))
+        for r in range(n - 1):                          # pătrate 2 × 2 de aceeași culoare
+            for c in range(n - 1):
+                if q[r][c] == q[r][c + 1] == q[r + 1][c] == q[r + 1][c + 1]:
+                    p += 3
+        negre = sum(sum(1 for x in rand if x) for rand in q)
+        p += 10 * (abs(negre * 20 - n * n * 10) // (n * n))
+        return p
+
+    return min((cu_masca(i) for i in range(8)), key=penalizare)
+
+
+def deseneaza_qr(text_qr, x, y, latura, col="Black"):
+    """Desenează codul QR al textului într-un pătrat cu latura dată (mm), cu tot cu
+    marginea albă de 4 module. Modulele vecine se unesc în dreptunghiuri."""
+    q = qr_matrice(text_qr)
+    n = len(q)
+    mod = latura / float(n + 8)
+    piese, deschise = [], {}
+    for r in range(n + 1):
+        siruri = set()
+        if r < n:
+            c = 0
+            while c < n:
+                if q[r][c]:
+                    c0 = c
+                    while c < n and q[r][c]:
+                        c += 1
+                    siruri.add((c0, c))
+                else:
+                    c += 1
+        for s in list(deschise):                        # dreptunghiuri care nu mai continuă
+            if s not in siruri:
+                piese.append((s[0], deschise.pop(s), s[1], r))
+        for s in siruri:
+            deschise.setdefault(s, r)
+    nume = [forma(scribus.createRect(x, y, latura, latura), "White")]
+    for (c0, r0, c1, r1) in piese:
+        nume.append(forma(scribus.createRect(x + (c0 + 4) * mod, y + (r0 + 4) * mod,
+                                             (c1 - c0) * mod, (r1 - r0) * mod), col))
+    scribus.groupObjects(nume)
+    return n
+
+
+def main():
+    continut = intreaba("Cod QR", "Textul sau adresa de pus în cod:",
+                        "https://sergiupodoreanu.github.io/lectii-media/")
+    titlu = intreaba("Cod QR", "Titlul afișului:", "Lecțiile noastre")
+    subtitlu = intreaba("Cod QR", "Rândul de sub titlu:", "Scanează codul cu camera telefonului")
+
+    document(210, 297, 15)
+    culoare("Noapte", 14, 30, 72)
+    culoare("Gri", 90, 90, 90)
+    scribus.setRedraw(False)
+
+    forma(scribus.createRect(0, 0, 210, 62), "Noapte")
+    text(15, 18, 180, 20, titlu, 40, "White", 1, F_BOLD)
+    text(15, 42, 180, 10, subtitlu, 16, "White", 1)
+    try:
+        n = deseneaza_qr(continut, 30, 74, 150, "Black")
+    except ValueError as e:
+        scribus.setRedraw(True)
+        scribus.messageBox("Cod QR", str(e))
+        return
+    text(15, 232, 180, 24, continut, 11, "Black", 1)
+    versiune = (n - 17) // 4
+    text(15, 266, 180, 10, "cod QR versiunea %d: %d × %d module, %d octeți de date, nivel de corecție M"
+         % (versiune, n, n, len(continut.encode("utf-8"))), 8, "Gri", 1)
+    text(15, 276, 180, 6, "Liceul Tehnologic „Grigore C. Moisil” Buzău", 8, "Gri", 1)
+
+    scribus.setRedraw(True)
+    scribus.docChanged(True)
+
+
+if __name__ == "__main__":
+    main()

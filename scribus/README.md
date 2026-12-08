@@ -79,6 +79,44 @@ Idei de exerciții:
 - 25: calculați de mână cifra de control pentru un cod de pe un produs și verificați cu scriptul.
 - 26: afișați stratul „Rezolvare”; modificați scriptul ca intrarea să fie la mijlocul laturii de sus.
 
+## Șabloane de iarnă: tăiat și îndoit (27–38)
+
+Rulare: în Scribus, **Script > Execute Script...** și alegi fișierul. Se exportă PDF și se tipărește la **100 %** (fără „Fit to page”).
+Verificate în Scribus 1.6.1.
+
+Fiecare script face, pe lângă șablon, o **pagină „pas cu pas”** cu desene: câte o casetă numerotată pentru fiecare mișcare (tăiere, îndoire, lipire). Se tipărește o dată și se pune pe masă, lângă șablon.
+
+Pe toate șabloanele: linie **roșie punctată, groasă** = se taie; **linie plină albastră** = îndoire „vale”; **linie plină mov** = îndoire „munte”. Liniile sunt groase și au contur alb, ca să se vadă și peste culori.
+
+| Script | Ce iese | Hârtie | Ce învață elevii |
+|---|---|---|---|
+| 27_fulg_de_nea.py | Fulg cu 6 brațe prin îndoire și decupare; alt număr de pornire = alt fulg; previzualizarea fulgului desfăcut | 80 g/m² | Simetrie prin oglindire și rotire, coordonate polare |
+| 28_felicitare_brad_pop_up.py | Felicitare A4 cu brad în trepte care iese în relief la deschidere | 160-200 g/m² | Vale / munte, mecanismul treptei în relief |
+| 29_stea_3d.py | Stea în relief din două jumătăți lipite, 4-12 colțuri | 160 g/m² | Poligon stelat, clape de lipire |
+| 30_brad_din_conuri.py | Brad de aprox. 17 cm din trei conuri suprapuse, cu globuri și ghirlande | 120-160 g/m² | Desfășurata conului, unghiul sectorului și raza bazei |
+| 31_cutiuta_origami.py | Cutiuță origami tradițională (masu) cu capac, numai din îndoiri | 80-120 g/m², colorată | Tiparul de îndoituri, dimensiunile cutiei din latura foii |
+| 32_figurine_con.py | Moș Crăciun, om de zăpadă și pinguin pe con, de aprox. 11 cm | 120-160 g/m² | Coordonate polare, personaj din forme simple |
+| 33_avion.py | Avion de hârtie „săgeată”, cu liniile de îndoire numerotate; pagina 2 = decor pentru spatele foii | 80 g/m² | Bisectoarea prin îndoire, simetrie, tipărire față-verso |
+| 34_sania_lui_mos_craciun.py | Sania lui Moș Crăciun, aprox. 15 cm: două laturi cu tălpi și o bandă îndoită în U | 160-200 g/m² | Piese în oglindă, clape de lipire |
+| 35_casuta_de_iarna.py | Căsuță cu acoperiș cu zăpadă, la dimensiunile cerute; fără podea, pentru lumânare cu LED | 160 g/m² | Desfășurata prismei, lungimea pantei acoperișului |
+| 36_ren.py | Ren care stă în picioare, aprox. 13 cm: corp îndoit pe spinare și cap cu coarne lipit între cele două laturi | 160-200 g/m² | Piesă simetrică față de îndoitură, desen pe ambele fețe |
+| 37_ghirlanda.py | Două benzi pe o foaie: patru brazi și patru oameni de zăpadă care se țin unul de altul (îndoire în armonică + o singură decupare) | 80 g/m² | Simetrie, modul repetat, locul de legătură |
+| 38_glob_din_fasii.py | Glob de agățat, diametru aprox. 9,5 cm: 12 fâșii, două discuri cu raze numerotate, două capace, agățătoare | 120-160 g/m² | Împărțirea cercului, lungimea fâșiei și diametrul |
+
+Idei de exerciții:
+- 27: fiecare elev rulează cu numărul lui din catalog și își taie fulgul; comparați cu previzualizarea.
+- 28: schimbați numărul de fâșii și mesajul; adăugați o stea pe peretele din spate.
+- 29: faceți steaua cu 6 și cu 8 colțuri; schimbați culorile `Aur1`, `Aur2`.
+- 30: schimbați deschiderile din lista `CONURI` și calculați de mână raza bazei (R × unghi / 360).
+- 31: ce latură trebuie să aibă foaia pentru o cutie de 50 mm? (latura cutiei = latura foii / 2,83)
+- 32: adăugați o figurină nouă (ren, spiriduș) după modelul funcției `pinguin()`.
+- 33: tipăriți pagina 1, apoi pagina 2 pe spatele aceleiași foi; comparați cât zboară avionul din hârtie de 80 g/m² și din carton.
+- 34: schimbați `LATIME` ca sania să fie mai lată; ce altceva trebuie modificat? (nimic: laturile rămân la fel)
+- 35: faceți trei căsuțe de mărimi diferite și un sat de iarnă; calculați de mână panta acoperișului.
+- 36: desenați alt animal pe același principiu (schimbați listele `CORP` și `CAP`).
+- 37: lipiți trei benzi cap la cap; desenați o jumătate de figură nouă (stea, clopoțel) care atinge marginea.
+- 38: schimbați `N` (numărul de fâșii) și `LUNG`; ce diametru are globul din fâșii de 200 mm?
+
 ## Șabloane pentru tipar (din lecția „Fișierele PDF”)
 
 | Script | Ce face |

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sergiu Podoreanu">
+<title>Fișă de lucru: cont GitHub, urcarea materialelor și pagina web</title>
+<style>
+:root{--bg:#F4F6F8;--paper:#FFFFFF;--ink:#17212B;--ink2:#4C5A68;--line:#CFD8E0;--acc:#1F5F8B;--acc-soft:#E4EEF6;--warn:#A8541A;--warn-soft:#FBEEDF;--ok:#2E7D4F}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.6;padding:0 16px 56px}
+.wrap{max-width:820px;margin:0 auto}
+header{padding:32px 0 20px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:8px 0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:44px 0 12px;padding-top:14px;border-top:1px solid var(--line);text-wrap:balance}
+h2 .nr{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;margin-right:8px;font-size:20px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--ink2)}
+a{color:var(--acc)}
+.back{display:inline-block;margin-top:14px;font-size:15px}
+ol,ul{padding-left:24px;margin:0 0 14px}
+ol.pasi{padding-left:0;list-style:none;counter-reset:p}
+ol.pasi>li{counter-increment:p;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 54px;margin:0 0 8px}
+ol.pasi>li::before{content:counter(p);position:absolute;left:12px;top:11px;width:30px;height:30px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:700;display:flex;align-items:center;justify-content:center}
+li{margin-bottom:5px}
+b,strong{font-weight:700}
+.btn{display:inline-block;background:#EAF0F5;border:1px solid #B9C6D2;border-radius:5px;padding:0 7px;font-weight:700;white-space:nowrap}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:#EDF1F4;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.adr{display:block;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:6px;padding:12px 14px;margin:10px 0 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;overflow-wrap:anywhere}
+.nota{border-left:5px solid var(--acc);background:var(--acc-soft);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+.atentie{border-left:5px solid var(--warn);background:var(--warn-soft);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.atentie p:last-child,.nota ul:last-child,.atentie ul:last-child{margin-bottom:0}
+.t{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.nota .t{color:var(--acc)}.atentie .t{color:var(--warn)}
+.obs{color:var(--ink2);font-size:15.5px}
+.tw{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--paper);font-size:16px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#E9EEF2}
+.drum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
+.drum a{display:block;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:6px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15.5px;line-height:1.35}
+.drum a b{display:block;color:var(--acc);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:640px){.drum{grid-template-columns:1fr 1fr}table{min-width:0;font-size:15px}th,td{padding:8px 9px}}
+ul.bife{list-style:none;padding-left:0}
+ul.bife li{background:var(--paper);border:1px solid var(--line);border-radius:8px;margin:0 0 8px}
+ul.bife label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer}
+ul.bife input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ok)}
+.print{font-size:16px;padding:10px 16px;border:1px solid var(--acc);border-radius:6px;background:var(--paper);color:var(--acc);cursor:pointer}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink2);font-size:14.5px}
+@media print{body{background:#fff;font-size:12pt;padding:0}.print,.back{display:none}ol.pasi>li,ul.bife li,.drum a{break-inside:avoid}h2{break-after:avoid}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">Liceul Tehnologic „Grigore C. Moisil” Buzău · Producție media · clasa a XII-a</div>
+<h1>Fișă de lucru: cont GitHub, urcarea materialelor și pagina web</h1>
+<p class="lead">La finalul fișei, materialele tale (pagini HTML, imagini, PDF-uri) sunt publicate pe internet, la o adresă pe care o poți trimite oricui.</p>
+<a class="back" href="index.html">← Înapoi la lista lecțiilor</a>
+</header>
+
+<h2 id="inainte">Ce obținem și ce ne trebuie</h2>
+<p>Adresa paginii tale va avea forma:</p>
+<span class="adr">https://&lt;utilizator&gt;.github.io/&lt;repository&gt;/</span>
+<p>Se lucrează în patru pași, <b>în această ordine</b>:</p>
+<div class="drum">
+<a href="#pas1"><b>Pasul 1</b>Creăm contul GitHub</a>
+<a href="#pas2"><b>Pasul 2</b>Creăm un repository</a>
+<a href="#pas3"><b>Pasul 3</b>Urcăm materialele</a>
+<a href="#pas4"><b>Pasul 4</b>Activăm pagina web</a>
+</div>
+<p><b>Ce îți trebuie:</b></p>
+<ul>
+<li>un calculator cu browser (Chrome, Edge sau Firefox) și internet;</li>
+<li><b>o adresă de email la care ai acces acum</b> (vei primi un mesaj de confirmare);</li>
+<li>materialele pregătite într-un dosar, cu pagina de start numită <b><code>index.html</code></b>.</li>
+</ul>
+<p><b>Cuvinte pe care le vei întâlni:</b></p>
+<div class="tw"><table>
+<tr><th>Termen pe site</th><th>Ce înseamnă</th></tr>
+<tr><td><b>Repository</b></td><td>Dosarul proiectului, păstrat pe GitHub</td></tr>
+<tr><td><b>Commit</b></td><td>Salvarea unei modificări, însoțită de o scurtă descriere</td></tr>
+<tr><td><b>Branch</b> (ramură)</td><td>O versiune a proiectului; ramura principală se numește <code>main</code></td></tr>
+<tr><td><b>GitHub Pages</b></td><td>Serviciul care afișează fișierele din repository ca pagină web</td></tr>
+</table></div>
+<p>Numele butoanelor sunt scrise în fișă <b>exact ca pe site</b>, în limba engleză, în casete ca aceasta: <span class="btn">Save</span>.</p>
+
+<h2 id="pas1"><span class="nr">1</span>Crearea contului GitHub</h2>
+<p>Contul este gratuit și se face o singură dată.</p>
+<ol class="pasi">
+<li>Deschide browserul și scrie în bara de adrese: <b><code>https://github.com/signup</code></b>.<br>La fel de bine: intri pe <code>https://github.com</code> și apeși <span class="btn">Sign up</span>.</li>
+<li>Completează ce cere pagina: <b>adresa de email</b>, <b>o parolă</b> și <b>un nume de utilizator</b> (username).</li>
+<li>Urmează indicațiile de pe ecran până la capăt.</li>
+<li><b>Confirmă adresa de email</b> atunci când ți se cere: deschide căsuța de email și urmează mesajul primit de la GitHub.</li>
+</ol>
+<div class="nota"><div class="t">Numele de utilizator</div>
+<ul>
+<li>apare în adresa paginii tale web, deci alege unul simplu și serios (de exemplu <code>ionpopescu</code>);</li>
+<li>scrie-l cu <b>litere mici</b>, fără spații și fără diacritice.</li>
+</ul></div>
+<div class="atentie"><div class="t">Important</div>
+<p>Fără adresa de email confirmată <b>nu poți crea un repository</b>, deci nu poți trece la pasul 2.</p></div>
+<p><b>Notează-ți</b> în caiet numele de utilizator și adresa de email folosită. Parola nu se scrie pe fișă și nu se spune colegilor.</p>
+<p class="obs"><i>Observație:</i> ecranele de la înscriere se pot schimba de la o perioadă la alta. Dacă pagina cere și altceva (de exemplu o verificare), urmează indicațiile de pe ecran.</p>
+
+<h2 id="pas2"><span class="nr">2</span>Crearea unui repository</h2>
+<p>Repository-ul este dosarul în care vor sta materialele tale.</p>
+<ol class="pasi">
+<li>Intră în cont pe <code>https://github.com</code>.</li>
+<li>În colțul din <b>dreapta sus</b> al paginii, apasă semnul <span class="btn">+</span> și alege <span class="btn">New repository</span>.</li>
+<li>La <b>Owner</b> rămâne numele tău de utilizator.</li>
+<li>La <b>Repository name</b> scrie un nume scurt, cu litere mici, fără spații (de exemplu <code>lectii</code>). Dacă ai nevoie de două cuvinte, leagă-le cu liniuță: <code>proiect-media</code>.</li>
+<li>Descrierea (<b>Description</b>) este opțională.</li>
+<li>La vizibilitate alege <span class="btn">Public</span>.</li>
+<li>Comută <span class="btn">Add README</span> pe <b>On</b>.</li>
+<li>Apasă <span class="btn">Create repository</span>.</li>
+</ol>
+<div class="nota"><div class="t">De ce așa</div>
+<p><b>Public:</b> cu un cont gratuit, GitHub Pages funcționează numai în repository-uri publice.</p>
+<p><b>README:</b> astfel repository-ul nu este gol și are deja ramura <code>main</code>, de care avem nevoie la pasul 4.</p></div>
+<p>După ce apeși butonul, ești dus pe pagina principală a repository-ului. Adresa ei este:</p>
+<span class="adr">https://github.com/&lt;utilizator&gt;/&lt;repository&gt;</span>
+
+<h2 id="pas3"><span class="nr">3</span>Urcarea materialelor</h2>
+<p><b>Înainte de a urca, verifică pe calculator:</b></p>
+<ul>
+<li>pagina de start se numește exact <b><code>index.html</code></b> (litere mici);</li>
+<li>numele fișierelor nu au spații și nici diacritice (<code>lectia-1.html</code>, nu <code>Lecția 1.html</code>);</li>
+<li>niciun fișier nu depășește <b>25 MiB</b>.</li>
+</ul>
+<p><b>Urcarea:</b></p>
+<ol class="pasi">
+<li>Intră pe pagina principală a repository-ului.</li>
+<li>Deasupra listei de fișiere, apasă <span class="btn">Add file</span> și alege <span class="btn">Upload files</span>.</li>
+<li><b>Trage fișierele</b> (sau un dosar întreg) din fereastra calculatorului în pagina deschisă. Altă cale: apasă <span class="btn">choose your files</span> și selectează fișierele.</li>
+<li>Așteaptă până când toate fișierele apar în listă, sub zona de încărcare.</li>
+<li>Jos, la <b>Commit changes</b>, scrie în primul câmp o descriere scurtă a ceea ce ai urcat (de exemplu <code>Am adăugat lecția 1</code>).</li>
+<li>Lasă selectată opțiunea de salvare <b>direct în ramura <code>main</code></b>.</li>
+<li>Apasă butonul verde de jos: <span class="btn">Commit changes</span>.</li>
+</ol>
+<p>După câteva secunde revii pe pagina repository-ului și vezi fișierele în listă.</p>
+<div class="atentie"><div class="t">Reguli</div>
+<ul>
+<li><b><code>index.html</code> trebuie să stea la primul nivel al repository-ului</b>, nu într-un subdosar. Dacă îl urci împreună cu dosarul lui, ajunge în subdosar și pagina nu pornește de la el.</li>
+<li>Se pot urca <b>cel mult 100 de fișiere o dată</b>. Dacă ai mai multe, repetă pașii 2–7.</li>
+<li>Fiecare fișier poate avea <b>cel mult 25 MiB</b> la urcarea din browser.</li>
+<li>Ca să înlocuiești un fișier, urcă din nou unul cu <b>același nume</b>.</li>
+</ul></div>
+<p class="obs"><i>Observație:</i> documentația GitHub numește butonul de la punctul 7 <span class="btn">Propose changes</span>. În propriul repository, cu salvarea direct în <code>main</code>, butonul apare de regulă ca <span class="btn">Commit changes</span>. Este același buton verde, din josul paginii.</p>
+
+<h2 id="pas4"><span class="nr">4</span>Activarea paginii web (GitHub Pages)</h2>
+<p>Acest pas se face <b>o singură dată</b> pentru fiecare repository.</p>
+<ol class="pasi">
+<li>Pe pagina repository-ului, sub numele lui, apasă <span class="btn">Settings</span>. Dacă nu vezi <b>Settings</b>, deschide meniul derulant din același rând și alege de acolo <b>Settings</b>.</li>
+<li>În meniul din stânga, în secțiunea <b>Code, planning, and automation</b>, apasă <span class="btn">Pages</span>.</li>
+<li>La <b>Build and deployment</b>, sub <b>Source</b>, alege <span class="btn">Deploy from a branch</span>.</li>
+<li>Tot la <b>Build and deployment</b>, deschide lista de ramuri (pe ea scrie <span class="btn">None</span>) și alege <span class="btn">main</span>.</li>
+<li>În lista de dosare de alături rămâne <span class="btn">/(root)</span>.</li>
+<li>Apasă <span class="btn">Save</span>.</li>
+<li><b>Așteaptă.</b> Publicarea poate dura <b>până la 10 minute</b>.</li>
+<li>Reîncarcă pagina <b>Settings → Pages</b> și apasă <span class="btn">Visit site</span>.</li>
+</ol>
+<p><b>Adresa paginii tale</b> are forma:</p>
+<span class="adr">https://&lt;utilizator&gt;.github.io/&lt;repository&gt;/</span>
+<p>Exemplu: utilizatorul <code>ionpopescu</code>, cu repository-ul <code>lectii</code>, are pagina la <code>https://ionpopescu.github.io/lectii/</code>.</p>
+<p>Celelalte fișiere se deschid adăugând numele lor la adresă: <code>https://ionpopescu.github.io/lectii/lectia-1.html</code>.</p>
+<div class="nota"><div class="t">Ce pagină se deschide prima</div>
+<p>GitHub Pages caută, în această ordine, <b><code>index.html</code></b>, apoi <code>index.md</code>, apoi <code>README.md</code>. Dacă nu ai urcat <code>index.html</code>, la adresa ta apare conținutul fișierului README.</p></div>
+<div class="atentie"><div class="t">Atenție</div>
+<p>Pagina publicată este <b>vizibilă oricui pe internet</b>. Nu urca date personale (CNP, adresă, telefon, parole, fotografii ale altor persoane fără acordul lor).</p></div>
+<p><b>La fiecare modificare:</b> urci din nou fișierele (pasul 3), iar pagina web se actualizează singură, tot în cel mult 10 minute. Pasul 4 nu se repetă.</p>
+
+<h2 id="verificare">Verificare</h2>
+<p><b>Bifează pe măsură ce termini:</b></p>
+<ul class="bife">
+<li><label><input type="checkbox"><span>Am cont GitHub și am confirmat adresa de email.</span></label></li>
+<li><label><input type="checkbox"><span>Am creat un repository <b>Public</b>, cu README.</span></label></li>
+<li><label><input type="checkbox"><span>Am urcat materialele, iar <code>index.html</code> este la primul nivel.</span></label></li>
+<li><label><input type="checkbox"><span>Am ales la <b>Settings → Pages</b> ramura <b>main</b> și am apăsat <b>Save</b>.</span></label></li>
+<li><label><input type="checkbox"><span>Pagina mea se deschide la adresa <code>https://&lt;utilizator&gt;.github.io/&lt;repository&gt;/</code>.</span></label></li>
+<li><label><input type="checkbox"><span>Am trimis profesorului adresa paginii.</span></label></li>
+</ul>
+
+<h2 id="probleme">Dacă ceva nu merge</h2>
+<div class="tw"><table>
+<tr><th>Ce se întâmplă</th><th>Ce verifici</th></tr>
+<tr><td>Nu pot crea repository-ul</td><td>Adresa de email nu este confirmată. Caută mesajul de la GitHub în căsuța de email.</td></tr>
+<tr><td>Nu găsesc <b>Settings</b></td><td>Ești în alt repository sau nu ești autentificat. Verifică numele din stânga sus.</td></tr>
+<tr><td>La adresa mea apare o pagină de eroare (404)</td><td>Nu au trecut încă cele 10 minute, repository-ul nu este <b>Public</b>, sau la pasul 4 nu ai apăsat <b>Save</b>.</td></tr>
+<tr><td>Apare textul din README, nu pagina mea</td><td>Lipsește <code>index.html</code> de la primul nivel, sau are alt nume (<code>Index.html</code>, <code>index.htm</code>).</td></tr>
+<tr><td>Pagina apare, dar fără imagini</td><td>Imaginile nu au fost urcate, sau numele lor diferă de cel din pagină. Pe internet, literele mari și mici contează: <code>Poza.JPG</code> nu este <code>poza.jpg</code>.</td></tr>
+<tr><td>Am modificat un fișier, dar pagina arată la fel</td><td>Așteaptă până la 10 minute, apoi reîncarcă pagina cu <b>Ctrl + F5</b>.</td></tr>
+<tr><td>Fișierul nu se urcă</td><td>Depășește 25 MiB. Micșorează-l (de exemplu, comprimă imaginea).</td></tr>
+</table></div>
+<p>Dacă modificările nu apar nici după o oră, anunță profesorul.</p>
+
+<h2 id="surse">Surse</h2>
+<p>Pașii urmează documentația oficială GitHub (în limba engleză), consultată la 8 decembrie 2026:</p>
+<ul>
+<li><a href="https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github">Creating an account on GitHub</a> — crearea contului și confirmarea adresei de email</li>
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">Creating a GitHub Pages site</a> — crearea repository-ului, fișierul de pornire, adresa paginii, durata publicării</li>
+<li><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">Adding a file to a repository</a> — urcarea fișierelor din browser și limitele de mărime</li>
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Configuring a publishing source for your GitHub Pages site</a> — activarea paginii din Settings → Pages</li>
+</ul>
+<p class="obs">Interfața GitHub se modifică din când în când. Dacă un buton arată altfel decât în fișă, verifică pagina corespunzătoare din lista de mai sus.</p>
+<p><button class="print" onclick="window.print()">Tipărește fișa</button></p>
+
+<footer>Prof. Sergiu Podoreanu · Liceul Tehnologic „Grigore C. Moisil” Buzău</footer>
+</div>
+</body>
+</html>

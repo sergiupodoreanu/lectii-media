@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Felicitări cu cod QR — Prof. Sergiu Podoreanu</title>
+<meta name="description" content="Felicitări de Crăciun cu cod QR făcute în Scribus: codul scanat cu telefonul deschide o felicitare animată personalizată.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>:root{
+  --bg:#0E0F13;--bg2:#141620;--card:#181A21;--card2:#1F222C;--line:#2A2D3A;--line2:#3A3E4E;
+  --text:#ECE9E0;--muted:#9A9AA6;--dim:#6C6E7A;--acc:#F5B841;--acc-ink:#1a1204;
+  --font:"Barlow",system-ui,sans-serif;--disp:"Barlow Condensed","Barlow",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,6vw,72px) clamp(16px,4vw,40px) 4rem}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);letter-spacing:.01em}
+a{color:var(--acc)}
+.back{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;text-decoration:none}
+.eyebrow{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;color:var(--muted);margin:1.2rem 0 .5rem}
+.lead{color:var(--muted);max-width:64ch;margin:.8rem 0 0;font-size:1.1rem}
+.sec{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--acc);font-size:1.2rem;margin:2.6rem 0 .4rem;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+.sub{color:var(--muted);margin:0 0 1rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.4rem;margin-top:1.6rem}
+.box h2{font-size:1.4rem;margin-bottom:.6rem}
+.box ol,.box ul{margin:.2rem 0 0;padding-left:1.3rem}
+.box li{margin:.25rem 0}
+.box dl{margin:.4rem 0 0}
+.box dt{font-weight:600;margin-top:.5rem}
+.box dd{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card img{display:block;width:100%;height:210px;object-fit:contain;background:#07080b;border-bottom:1px solid var(--line)}
+.card .b{display:flex;flex-direction:column;gap:.45rem;padding:1rem 1.2rem 1.2rem;flex:1}
+.card .tag{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:var(--acc)}
+.card h3{font-size:1.45rem}
+.card p{margin:0;color:var(--text);font-size:.95rem}
+.card dl{margin:.2rem 0 0;font-size:.88rem;display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem}
+.card dt{color:var(--dim);font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;padding-top:.12rem}
+.card dd{margin:0;color:var(--muted)}
+.card .dl{margin-top:auto;align-self:flex-start;background:var(--acc);color:var(--acc-ink);font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;text-decoration:none;padding:.45rem .9rem;border-radius:8px}
+.card .dl:hover{filter:brightness(1.1)}
+.card .dl:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+kbd{background:var(--card2);border:1px solid var(--line2);border-radius:5px;padding:.05rem .4rem;font-family:var(--font);font-size:.9em}
+footer{margin-top:3rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+
+.demo{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 0}
+.btn{display:inline-block;background:var(--acc);color:var(--acc-ink);font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;text-decoration:none;padding:.55rem 1rem;border-radius:8px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem 1rem;margin-top:.8rem}
+label{display:flex;flex-direction:column;gap:.25rem;font-size:.9rem;color:var(--muted)}
+label.lat{grid-column:1/-1}
+input,select{background:var(--card2);border:1px solid var(--line2);border-radius:8px;color:var(--text);font:inherit;padding:.5rem .7rem;width:100%}
+input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.adresa{grid-column:1/-1;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere;margin:0}
+pre{background:#07080b;border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;margin:.6rem 0 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Toate lecțiile</a>
+<div class="eyebrow">Producție media · clasa a XII-a · Scribus și web</div>
+<h1>Felicitări cu cod QR</h1>
+<p class="lead">O felicitare tipărită care prinde viață: pe hârtie este un cod QR făcut în Scribus, iar pe telefonul celui care îl scanează apare o felicitare de Crăciun animată, cu numele și mesajul alese de tine.</p>
+
+<div class="box">
+<h2>Încearcă acum</h2>
+<p class="sub">Așa arată felicitarea pe telefon. Atinge ecranul pentru artificii și colind.</p>
+<div class="demo">
+<a class="btn" href="felicitare.html#c=Maria&amp;d=Andrei&amp;m=S%C4%83rb%C4%83tori+cu+z%C4%83pad%C4%83%2C+colinde+%C8%99i+multe+bucurii%21&amp;t=1">Tema 1 · brad</a>
+<a class="btn" href="felicitare.html#c=Ioana&amp;d=Mihai&amp;m=S%C4%83+ai+o+vacan%C8%9B%C4%83+de+poveste%21&amp;t=2">Tema 2 · om de zăpadă</a>
+<a class="btn" href="felicitare.html#c=Radu&amp;d=Cristi&amp;m=La+mul%C8%9Bi+ani%21&amp;t=3">Tema 3 · artificii</a>
+</div>
+</div>
+
+<div class="box">
+<h2>Fă-ți felicitarea</h2>
+<p class="sub">Completează și apasă butonul. Adresa de jos este exact cea pe care scriptul o pune în codul QR.</p>
+<form id="f">
+<label>Pentru cine<input id="c" maxlength="40" value="Maria"></label>
+<label>De la cine<input id="d" maxlength="40" value="Andrei"></label>
+<label class="lat">Mesajul (cel mult 120 de caractere)<input id="m" maxlength="120" value="Sărbători cu zăpadă, colinde și multe bucurii!"></label>
+<label>Tema<select id="t"><option value="1">1 · brad</option><option value="2">2 · om de zăpadă</option><option value="3">3 · artificii</option></select></label>
+<label>&nbsp;<button class="btn" type="submit">Deschide felicitarea</button></label>
+<p class="adresa" id="adresa"></p>
+</form>
+</div>
+
+<div class="box">
+<h2>Cuvinte noi</h2>
+<dl>
+<dt>Cod QR</dt><dd>un desen din pătrățele negre și albe în care este scris un text, de obicei o adresă de internet; camera telefonului îl citește.</dd>
+<dt>Modul</dt><dd>un pătrățel al codului. Cu cât textul este mai lung, cu atât codul are mai multe module și se scanează mai greu.</dd>
+<dt>Nivel de corecție</dt><dd>cât din cod poate fi murdar sau rupt și tot se citește. Scripturile folosesc nivelul M, aproximativ 15 %.</dd>
+<dt>Partea de după #</dt><dd>bucata din adresă care nu se trimite la server; o citește numai pagina, în telefon. Acolo stau numele și mesajul.</dd>
+</dl>
+</div>
+
+<div class="box">
+<h2>Cum funcționează</h2>
+<ol>
+<li>Scriptul întreabă <strong>pentru cine</strong> este felicitarea, <strong>de la cine</strong>, <strong>mesajul</strong> și <strong>tema</strong>.</li>
+<li>Din ele compune o adresă: <code>felicitare.html#c=Maria&amp;d=Andrei&amp;m=…&amp;t=1</code>.</li>
+<li>Transformă adresa în cod QR, modul cu modul, și îl desenează vectorial pe felicitare.</li>
+<li>Felicitarea se exportă PDF și se tipărește.</li>
+<li>Cine scanează codul deschide pagina <strong>felicitare.html</strong>; pagina citește numele și mesajul din adresă și pornește animația.</li>
+</ol>
+</div>
+
+<div class="sec" id="scripturi">Scripturile</div>
+<p class="sub">Se rulează din Scribus: <kbd>Script</kbd> → <kbd>Execute Script…</kbd>. Codul QR este calculat de script, fără biblioteci și fără internet.</p>
+<div class="grid">
+<article class="card">
+<img src="imagini/scribus/39.jpg" alt="Rezultatul scriptului 39_felicitare_qr.py" loading="lazy">
+<div class="b">
+<span class="tag">39_felicitare_qr.py</span>
+<h3>Felicitare cu cod QR</h3>
+<p>Felicitare A5 de tipărit; codul QR deschide pe telefon o felicitare animată cu numele și mesajul cerute.</p>
+<dl><dt>Cere</dt><dd>pentru cine, de la cine, mesajul, tema</dd><dt>Se învață</dt><dd>legătura dintre tipar și web; ce conține un cod QR</dd></dl>
+<a class="dl" href="scribus/39_felicitare_qr.py" download>Descarcă scriptul</a>
+</div>
+</article>
+<article class="card">
+<img src="imagini/scribus/40.jpg" alt="Rezultatul scriptului 40_felicitari_qr_clasa.py" loading="lazy">
+<div class="b">
+<span class="tag">40_felicitari_qr_clasa.py</span>
+<h3>Felicitări cu QR pentru toată clasa</h3>
+<p>Câte o felicitare cu cod QR pentru fiecare rând dintr-un CSV, patru pe pagină, cu linii de tăiere.</p>
+<dl><dt>Cere</dt><dd>fișierul CSV (pentru_cine;de_la_cine;mesaj;tema)</dd><dt>Se învață</dt><dd>documente în serie cu date variabile</dd></dl>
+<a class="dl" href="scribus/40_felicitari_qr_clasa.py" download>Descarcă scriptul</a>
+</div>
+</article>
+<article class="card">
+<img src="imagini/scribus/41.jpg" alt="Rezultatul scriptului 41_cod_qr.py" loading="lazy">
+<div class="b">
+<span class="tag">41_cod_qr.py</span>
+<h3>Cod QR pentru orice text</h3>
+<p>Afiș A4 cu un cod QR mare pentru orice text sau adresă de internet.</p>
+<dl><dt>Cere</dt><dd>textul sau adresa, titlul</dd><dt>Se învață</dt><dd>părțile unui cod QR; vectorial față de imagine</dd></dl>
+<a class="dl" href="scribus/41_cod_qr.py" download>Descarcă scriptul</a>
+</div>
+</article>
+</div>
+
+<div class="box">
+<h2>Felicitări pentru toată clasa: fișierul CSV</h2>
+<p class="sub">Câte un rând pentru fiecare felicitare: pentru cine; de la cine; mesajul; tema. Se salvează din Excel cu „Salvare ca → CSV UTF-8” sau se scrie în Notepad.</p>
+<pre>pentru_cine;de_la_cine;mesaj;tema
+Maria;Andrei;Sărbători cu zăpadă, colinde și multe bucurii!;1
+Ioana;Mihai;Să ai o vacanță de poveste!;2
+doamna dirigintă;clasa a XII-a A;Vă mulțumim pentru răbdare. La mulți ani!;3</pre>
+</div>
+
+<div class="box">
+<h2>De reținut</h2>
+<ul>
+<li><strong>Numele și mesajul se pot citi</strong> de oricine scanează codul. Nu se scriu în felicitare numere de telefon, adrese sau alte date personale.</li>
+<li><strong>Mesajul scurt</strong> dă un cod cu module mari, ușor de scanat. Peste 120 de caractere scriptul taie mesajul.</li>
+<li><strong>Marginea albă</strong> din jurul codului face parte din el: nu se taie și nu se acoperă cu desen.</li>
+<li>Felicitarea se tipărește la <strong>100 %</strong>; codul trebuie să rămână negru pe alb, nu colorat deschis.</li>
+</ul>
+</div>
+
+<div class="sec">Exerciții</div>
+<div class="box" style="margin-top:0">
+<ol>
+<li>Se rulează <strong>39_felicitare_qr.py</strong> pentru un coleg, se tipărește felicitarea și se scanează cu telefonul.</li>
+<li>Se rulează din nou cu un mesaj de 10 caractere și cu unul de 120. Ce se schimbă la cod și de ce?</li>
+<li>Se face un fișier CSV cu cinci colegi și se rulează <strong>40_felicitari_qr_clasa.py</strong>; coala se taie pe liniile roșii punctate.</li>
+<li>Se acoperă cu degetul un colț al codului și se scanează. Mai merge? Dar dacă se acoperă unul dintre cele trei pătrate mari?</li>
+<li>Cu <strong>41_cod_qr.py</strong> se face un afiș cu codul QR al paginii școlii.</li>
+</ol>
+</div>
+
+<footer>Scripturile au fost verificate în Scribus 1.6.1; fiecare cod tipărit a fost citit înapoi cu un cititor de coduri.</footer>
+</div>
+<script>
+"use strict";
+(function () {
+  var f = document.getElementById("f"), out = document.getElementById("adresa");
+  function parte(k, v) { v = v.trim(); return v ? k + "=" + encodeURIComponent(v).replace(/[!'()*]/g, function (ch) { return "%" + ch.charCodeAt(0).toString(16).toUpperCase(); }).replace(/%20/g, "+") : ""; }
+  function adresa() {
+    var p = [parte("c", f.c.value), parte("d", f.d.value), parte("m", f.m.value)].filter(Boolean);
+    p.push("t=" + f.t.value);
+    return new URL("felicitare.html", location.href).href + "#" + p.join("&");
+  }
+  function arata() { out.textContent = adresa(); }
+  f.addEventListener("input", arata);
+  f.addEventListener("submit", function (e) { e.preventDefault(); window.open(adresa(), "_blank"); });
+  arata();
+})();
+</script>
+</body>
+</html>
